@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f3fae">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="פון ופון">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>פון ופון מטיילים בפריז</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Heebo:wght@300;400;500;700&family=Frank+Ruhl+Libre:wght@700;900&family=Bellefair&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful-chic travel companion, practical first.
+   IDEA: the blue enamel Paris street-name plate, and Paris by night on the map.
+   PICTURE: a live 3D night map of Paris with pins, metro lines and danger rings.
+   COLOUR and TYPE: enamel blue #1f3fae, white plate border, macaron pink accent; Secular One + Heebo.
+   LAYOUT: plate title, dashboard tiles, two big banners (itinerary / 3D map), then practical bands. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f7fb,#0b1024);--card:light-dark(#ffffff,#141b38);--ink:light-dark(#121a33,#eef1ff);--mute:light-dark(#56607e,#a8b0d3);--line:light-dark(#dfe3f0,#28305a);--blue:#1f3fae;--blue2:light-dark(#e7ecff,#1b2552);--pink:#ff4f87;--warn:light-dark(#b42318,#ff7a6e);--warnbg:light-dark(#fff1ef,#3a1620)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Heebo,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Secular One',Heebo,sans-serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:20px}
+a{color:inherit}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin-inline:auto}
+.muted{color:var(--mute)}.small{font-size:13px}.nw{white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Heebo,sans-serif;cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn:focus-visible,.chip:focus-visible,.tab:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+#toasts{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;gap:8px;width:min(440px,94vw);pointer-events:none}
+.atoast{pointer-events:auto;position:relative;background:rgba(18,22,34,.96);border:1px solid rgba(255,255,255,.14);border-right:4px solid #5ee38a;border-radius:14px;padding:12px 14px 10px 34px;color:#eef;box-shadow:0 10px 30px rgba(0,0,0,.45);animation:tin .25s ease-out}
+.atoast.tdz{border-right-color:#ff3b3b;background:rgba(60,10,14,.97)}.atoast b{display:block;font-size:15px;margin-bottom:3px}.atoast p{margin:0;font-size:13px;opacity:.85;line-height:1.45}
+.atoast .tx{position:absolute;left:8px;top:8px;background:none;border:0;color:#aab;font-size:15px;cursor:pointer}.atoast .tact{display:flex;gap:8px;margin-top:8px;align-items:center}.atoast .tact a{color:#9cf;font-size:13px}
+@keyframes tin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;min-height:min(94vh,880px);overflow:hidden;color:#fff;background:linear-gradient(180deg,#0b1031 0%,#23205a 34%,#5b3a78 55%,#c4637a 74%,#f4a35e 90%,#f9c27a 100%)}
+#heroScene{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
+#heroScene.on{opacity:1}
+#heroScene canvas{display:block;width:100%;height:100%}
+.hero .sil{position:absolute;inset:auto 0 0 0;width:100%;height:46%;transition:opacity 1.2s}
+#heroScene.on~.sil{opacity:0}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,#0a0d26e6 0%,#0a0d26a0 32%,#0a0d2600 62%),linear-gradient(0deg,var(--bg) 0%,#0000 16%);pointer-events:none}
+.hcopy{position:relative;z-index:2;max-width:1240px;margin-inline:auto;padding:clamp(70px,13vh,140px) max(5vw,18px) 160px}
+.kick{display:inline-flex;align-items:center;gap:10px;font:500 15px Heebo;color:#ffd9a3;letter-spacing:.01em}
+.kick::before{content:"";width:34px;height:1px;background:#ffd9a3}
+.hero h1{margin:14px 0 0;font-family:'Frank Ruhl Libre',serif;font-weight:900;line-height:.92}
+.hero h1 .l1{display:block;font-size:clamp(68px,12vw,150px);background:linear-gradient(180deg,#fff6e0 0%,#ffd68a 45%,#f0a14f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 30px #f0a14f55)}
+.hero h1 .l2{display:block;font-family:'Bellefair','Frank Ruhl Libre',serif;font-weight:400;font-size:clamp(34px,5.2vw,64px);margin-top:10px;color:#fff}
+.tag{max-width:30em;margin:18px 0 0;font-size:clamp(17px,1.6vw,20px);color:#e9e4ff;line-height:1.55}
+.hrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:28px}
+.cd{display:flex;align-items:baseline;gap:8px;padding:10px 18px;border-radius:16px;background:#ffffff14;border:1px solid #ffffff33;backdrop-filter:blur(8px)}
+.cd b{font:900 34px/1 'Frank Ruhl Libre',serif;color:#ffd68a}
+.hbtn{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:999px;font:700 16px Heebo;text-decoration:none}
+.hbtn.a{background:#ffd68a;color:#1a1440}.hbtn.b{border:1px solid #ffffff66;color:#fff;background:#ffffff0d}
+.hbtn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.hmeta{position:absolute;z-index:2;inset-inline-end:max(5vw,18px);bottom:140px;font-size:11px;color:#ffffff80;text-align:end;max-width:300px}
+@media(max-width:700px){.hero{min-height:86vh}.hcopy{padding-top:56px}.hero::after{background:linear-gradient(0deg,var(--bg) 0%,#0a0d26c0 30%,#0a0d2680 70%,#0a0d2633 100%)}.hmeta{display:none}}
+</style>
+<header class="hero" id="home">
+ <div id="heroScene" aria-hidden="true"></div>
+ <svg class="sil" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <path d="M0 400V300h60v-30h40v20h50v-50h30v40h60v-20h40v40h70v-60h20v-30h10v30h20v60h90v-30h50v20h60v-60h40v80h70v-40l40-20 40 20v30h60v-70h30v50h80v-30h50v40h70V250h20v-40h10v40h20v50h90v-30h60v40h70v-20h40v130z" fill="#1a1636"/>
+  <path d="M1040 400l38-300h6l38 300h-18l-23-120-23 120z" fill="#2a2045"/>
+ </svg>
+ <div class="hcopy">
+  <span class="kick">חופשה זוגית · 12–16 בדצמבר 2026</span>
+  <h1><span class="l1">פון ופון</span><span class="l2">מטיילים בפריז</span></h1>
+  <p class="tag">אורות חג המולד על הסן, קרואסון חם בבוקר, מוזיאונים ביום ונוף מהגגות בלילה. חמישה ימים, הכול מתוכנן.</p>
+  <div class="hrow">
+   <div class="cd" id="cd"><b id="cdn">6</b><span id="cdt">ימים לטיסה</span></div>
+   <a class="hbtn a" href="#itinerary">למסלול היומי</a>
+   <a class="hbtn b" href="#map">למפה התלת־ממדית</a>
+  </div>
+ </div>
+
+</header>
+
+<style>
+.dash{margin-top:-120px;position:relative;z-index:3}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tile{position:relative;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;box-shadow:0 18px 40px #0b10241f}
+.tile .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--blue2);margin-bottom:10px}
+.tile .ic svg{width:22px;height:22px}
+.tile b.big{display:block;font:900 clamp(28px,2.6vw,34px)/1.05 'Frank Ruhl Libre',serif;margin:2px 0 6px}
+.tile .lab{font-size:13px;color:var(--mute)}
+.tile.alert{background:var(--warnbg);border-color:color-mix(in srgb,var(--warn) 35%,transparent)}
+.tile.alert .lab,.tile.alert b.big{color:var(--warn)}.tile.alert .ic{background:color-mix(in srgb,var(--warn) 15%,transparent)}
+.wx{display:flex;gap:6px;margin-top:10px}.wx div{flex:1;text-align:center;background:var(--blue2);border-radius:10px;padding:6px 2px;font-size:12px}.wx div b{display:block;font-size:15px}
+@media(max-width:980px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.tiles{grid-template-columns:1fr}}
+.banners{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px;margin-top:18px}
+.banner{position:relative;display:flex;flex-direction:column;text-decoration:none;color:#fff;border-radius:24px;overflow:hidden;min-height:300px;padding:26px 28px;box-shadow:0 18px 40px #0b102422;transition:transform .25s,box-shadow .25s}
+.banner:hover{transform:translateY(-4px);box-shadow:0 26px 50px #0b102433}
+.banner.it{background:linear-gradient(160deg,#1f3fae 0%,#16287a 100%)}
+.banner.map{background:#0b1031 center/cover no-repeat}
+.banner.map::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0a0d26f0 0%,#0a0d2680 45%,#0a0d2610 100%)}
+.banner>*{position:relative}
+.banner .k{font-size:13px;color:#ffd9a3}
+.banner h2{font-family:'Frank Ruhl Libre',serif;font-weight:900;font-size:clamp(30px,3.4vw,42px);margin-top:4px}
+.banner p{margin:8px 0 0;opacity:.88;max-width:36ch}
+.banner .go{margin-top:auto;align-self:flex-start;background:#ffd68a;color:#1a1440;border-radius:999px;padding:9px 18px;font-weight:700}
+.banner.map{justify-content:flex-end}.banner.map .go{margin-top:16px}
+.bdays{list-style:none;margin:16px 0 18px;padding:0;display:grid;gap:6px}
+.bdays li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;padding:7px 10px;border-radius:12px;background:#ffffff12}
+.bdays li b{font:900 18px 'Frank Ruhl Libre',serif;color:#ffd68a;text-align:center}
+.bdays li span:last-child{font-size:12px;opacity:.75;white-space:nowrap}
+@media(max-width:860px){.banners{grid-template-columns:1fr}.banner.map{min-height:320px}}
+.jump{display:flex;gap:8px;margin-top:18px;padding-bottom:4px}
+.jump a{flex:none;font-size:14px;padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);text-decoration:none}
+</style>
+<section class="band dash" id="dash" style="padding-top:0">
+ <div class="wrap">
+  <div class="tiles">
+   <div class="tile" id="wxTile">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/></svg></span>
+    <span class="lab">מזג אוויר · תחזית מ־6.12, 10:55</span>
+    <b class="big">2° עד 6°</b>
+    <span>שבת 12.12: מעונן, 15% גשם, רוח חלשה</span>
+    <div class="wx"><div>ראשון<b>1°–5°</b>מעונן חלקית</div><div>ב׳–ד׳<b>3°–7°</b>ממוצע</div><div>שקיעה<b>~16:55</b></div></div>
+   </div>
+   <div class="tile alert">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg></span>
+    <span class="lab">אזהרה פעילה · שביתות</span>
+    <b class="big">רכבות עד 15.12</b>
+    <span class="small">הודעת שביתה של עובדי הרכבות (CGT‑Cheminots) תקפה עד 15.12, ועלולה לפגוע ב־RER B מהשדה. התחזיות יוצאות בערב שלפני, בסביבות 17:00. אם הקו מושבת, יש מונית רשמית במחיר קבוע.</span>
+   </div>
+   <div class="tile">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13h18M5 13V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v5M6 17v2M18 17v2M4 13v4h16v-4"/></svg></span>
+    <span class="lab">מהשדה למלון</span>
+    <b class="big">14 € / 65 €</b>
+    <span>RER B לאדם ישירות ל־Saint‑Michel (כ־40 דק׳), או מונית רשמית במחיר קבוע לגדה השמאלית</span>
+   </div>
+   <div class="tile">
+    <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span>
+    <span class="lab">לזכור</span>
+    <b class="big">לובר סגור בשלישי</b>
+    <span>אורסיי סגור בשני · Du Pain et des Idées פתוח רק שני–שישי · כשר סגור בשבת עד ~18:00</span>
+   </div>
+  </div>
+
+  <div class="banners">
+   <a class="banner it" href="#itinerary">
+    <span class="k">5 ימים · 41 תחנות</span>
+    <h2>מסלול הטיול</h2>
+    <ol class="bdays" id="bdays"></ol>
+    <span class="go">לפתוח את המסלול ←</span>
+   </a>
+   <a class="banner map" href="#map" id="mapBanner">
+    <span class="k">50,000 מבנים אמיתיים · אזורי סכנה · מטרו</span>
+    <h2>מפה תלת־ממדית</h2>
+    <p>כל מקום לפי המיקום המדויק שלו. לוחצים על שם, והוא נפתח בגוגל מפות.</p>
+    <span class="go">לפתוח את המפה ←</span>
+   </a>
+  </div>
+  <nav class="jump scroll" aria-label="קפיצה לחלקים">
+   <a href="#transport">תחבורה ומחירים</a><a href="#apps">אפליקציות</a><a href="#food">קפה, מאפים ומסעדות</a><a href="#noga">הרשימה של נגה</a><a href="#kosher">כשר</a><a href="#booths">תאי צילום אנלוגיים</a><a href="#night">רופטופים ומועדונים</a><a href="#safety">סכנות ואזהרות</a><a href="#export">ייצוא לגוגל מפות</a>
+  </nav>
+ </div>
+</section>
+
+<style>
+.view{border-top:1px solid var(--line)}
+.vhead{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-bottom:16px}
+.tabs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px}
+.tab{flex:none;scroll-snap-align:start;min-height:44px;padding:8px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Heebo;cursor:pointer;text-align:start}
+.tab small{display:block;font-size:13px;color:var(--mute)}
+.tab[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}.tab[aria-selected=true] small{color:#dfe6ff}
+.day{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,3vw,28px)}
+.dayhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start}
+.dayhead h3{font-size:clamp(24px,3vw,32px)}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.pills span{font-size:13px;background:var(--blue2);border-radius:999px;padding:4px 10px}
+.pills span.w{background:var(--warnbg);color:var(--warn)}
+.dayact{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.stops{list-style:none;margin:20px 0 0;padding:0}
+.stop{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px dashed var(--line)}
+.stop time{font:400 22px/1.1 'Secular One';color:var(--blue);white-space:nowrap}
+:root[data-theme=dark] .stop time{color:#9fb4ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .stop time{color:#9fb4ff}}
+.stop h4{margin:0;font-size:17px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none;box-shadow:0 0 0 2px var(--card),0 0 0 3px var(--line)}
+.stop p{margin:4px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px;font-size:13px;color:var(--mute)}
+.meta a{color:var(--blue);font-weight:500}
+:root[data-theme=dark] .meta a{color:#9fb4ff}
+.hisher{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.hisher div{background:var(--blue2);border-radius:14px;padding:12px 14px;font-size:15px}
+@media(max-width:600px){.stop{grid-template-columns:58px minmax(0,1fr)}.stop time{font-size:18px}.dayhead{grid-template-columns:1fr}.dayact{justify-content:flex-start}.hisher{grid-template-columns:1fr}}
+.bonus{margin-top:18px;font-size:15px}
+.vbtn{min-height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13px Heebo,sans-serif;cursor:pointer}
+.vbtn.on{background:#16a34a;border-color:#16a34a;color:#fff}
+.stop.done,.item.done{opacity:.6}.stop.done h4{text-decoration:line-through}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.live{position:fixed;z-index:40;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:min(740px,calc(100% - 16px));background:#0f1838f2;color:#fff;border:1px solid #2a3a72;border-radius:18px;box-shadow:0 18px 40px #0007;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:14px}
+.lhd{width:100%;display:flex;gap:10px;align-items:center;justify-content:space-between;min-height:46px;padding:0 16px;background:none;border:0;color:#fff;font:700 15px Heebo,sans-serif;cursor:pointer;text-align:start}
+.lhd span{font-weight:400;font-size:13px;color:#c9d2f5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.live.min #liveBody{display:none}
+#liveBody{padding:0 14px 12px;max-height:48vh;overflow:auto}
+.lrow{margin-top:8px;line-height:1.55}.lact{display:flex;gap:8px;flex-wrap:wrap}
+.lbtn{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid #ffffff44;background:#ffffff14;color:#fff;font:600 14px Heebo,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.lbtn.pri{background:#ff4f87;border-color:#ff4f87}.lbtn.sm{min-height:30px;padding:0 10px}
+.ldz{background:#5a0f18;border:1px solid #ff3b3b;border-radius:12px;padding:8px 10px}
+.lnear{background:#14532d;border-radius:12px;padding:8px 10px}
+.gok{color:#86efac}.late{color:#fdba74;font-weight:700}.lmut{color:#c9d2f5}
+.lsug summary{cursor:pointer;margin-top:8px;font-weight:700}.lsi{margin-top:6px}.lsi a{color:#9fc0ff}
+.st{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.st.op{background:#dcfce7;color:#166534}.st.cl{background:#ffedd5;color:#b45309}
+.wxbox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;margin-top:16px;padding:14px 16px;border-radius:16px;background:var(--blue2)}
+.wxbox .t{font:900 30px/1 'Frank Ruhl Libre',serif}.wxbox p{margin:2px 0;font-size:14px}.wxbox .tip{font-weight:700}
+.nowbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;padding:10px 14px;border-radius:14px;background:#1f3fae;color:#fff;font-size:14px}
+.stop.now{background:color-mix(in srgb,#1f3fae 8%,transparent);border-radius:12px}
+.stop .sts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+</style>
+<section class="band view" id="itinerary">
+ <div class="wrap">
+  <div class="vhead">
+   <div><h2>מסלול הטיול · יום אחרי יום</h2><p class="muted" style="margin:6px 0 0">בונה את הימים לפי ימי הסגירה של המוזיאונים, השקיעה המוקדמת (~16:55) ושבת. השעות הן הצעה, והכול בהליכה או בקו ישיר מהמלון.</p></div>
+   <a class="btn" href="#home">→ חזרה לדשבורד</a>
+  </div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="dayview"></div>
+  <p class="bonus"><b>אם נשאר זמן:</b> <span id="bonus"></span></p>
+ </div>
+</section>
+
+<style>
+.mapwrap{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#86b1da 0%,#c9dcec 42%,#e6e1d6 100%);border:1px solid var(--line);height:min(78vh,760px);min-height:480px}
+.mapwrap.night{background:linear-gradient(180deg,#02050f 0%,#0c1631 55%,#1a2142 100%)}
+.mload{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#0b1430e6;color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;z-index:6;text-align:center}
+.attr{font-size:12px;color:var(--mute);margin:8px 0 0}
+.dz{background:var(--warnbg);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent);border-radius:14px;padding:12px 16px;margin-top:18px}
+.dz>b{color:var(--warn);font-size:16px}.dz ul{margin:6px 0 0;padding-inline-start:18px}.dz li{margin:6px 0;font-size:15px}.dz a{color:var(--warn);font-weight:500;font-size:13px}
+#scene{position:absolute;inset:0}
+#scene canvas{display:block;width:100%;height:100%;touch-action:none}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lb{position:absolute;transform:translate(50%,-130%);white-space:nowrap;font:500 12px Heebo;color:#fff;background:#0b1430cc;border:1px solid #ffffff2e;padding:3px 9px;border-radius:999px;pointer-events:auto;cursor:pointer;text-decoration:none}
+.lb:hover,.lb:focus-visible{background:#ff4f87;border-color:#fff;outline:none}
+.lb::after{content:' ↗';opacity:.7;font-size:11px}
+.lb.big{font:400 13px 'Secular One';background:#1f3faecc}
+.lb.danger{background:#5a0f18dd;border-color:#ff3b3b88}
+.lb.done{opacity:.55;text-decoration:line-through}
+.lb[data-st=op]::before{content:'● ';color:#4ade80}.lb[data-st=cl]::before{content:'● ';color:#fb923c}
+.mtools{position:absolute;top:12px;inset-inline-start:12px;inset-inline-end:12px;display:flex;flex-wrap:wrap;gap:8px;z-index:3;pointer-events:none}
+.mtools>*{pointer-events:auto}
+.mtools select,.mtools .btn{background:#0b1430e6;color:#fff;border-color:#2a3a72;min-height:40px;font-size:14px}
+.mtools select{border-radius:12px;padding:0 10px;font:500 14px Heebo;border:1px solid #2a3a72}
+.legend{position:absolute;bottom:12px;inset-inline-start:12px;z-index:3;display:flex;flex-wrap:wrap;gap:6px;max-width:min(560px,calc(100% - 24px))}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:4px 10px;border-radius:999px;border:1px solid #2a3a72;background:#0b1430e6;color:#fff;font:500 13px Heebo;cursor:pointer}
+.chip[aria-pressed=false]{opacity:.45}
+.panel{position:absolute;top:62px;inset-inline-end:12px;width:min(330px,calc(100% - 24px));z-index:4;background:#0f1838f2;color:#fff;border:1px solid #2a3a72;border-radius:16px;padding:16px;box-shadow:0 20px 40px #0008}
+.panel h3{font-size:20px;margin-bottom:4px}.panel p{margin:6px 0;font-size:14px;color:#d7defa}
+.panel .x{position:absolute;top:8px;inset-inline-start:8px;width:36px;height:36px;border-radius:10px;border:0;background:#ffffff14;color:#fff;font-size:18px;cursor:pointer}
+.panel a{color:#9fc0ff}
+.lines{position:absolute;bottom:12px;inset-inline-end:12px;z-index:3;background:#0b1430e6;border:1px solid #2a3a72;border-radius:14px;padding:10px 12px;color:#fff;font-size:12px;line-height:1.7}
+.lines i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-inline-end:6px}
+.hint{position:absolute;top:62px;inset-inline-start:12px;z-index:2;color:#c9d2f5;font-size:12px;background:#0b143099;border-radius:10px;padding:4px 10px}
+.mapfail{position:absolute;inset:0;display:grid;place-items:center;color:#12204a;text-align:center;padding:20px}
+@media(max-width:700px){.lines{display:none}.panel{top:auto;bottom:58px}.hint{display:none}}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:16px}
+.pl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px}
+.pl b{display:flex;gap:6px;align-items:center}
+.pl a{color:var(--blue);font-weight:500}
+:root[data-theme=dark] .pl a{color:#9fb4ff}
+</style>
+<section class="band view" id="map">
+ <div class="wrap">
+  <div class="vhead">
+   <div><h2>מפה תלת־ממדית של פריז</h2><p class="muted" style="margin:6px 0 0">כ־50,000 מבנים אמיתיים בגובה האמיתי שלהם, בקנה מידה 1:1, כולל הסן עם האיים והגבעה של מונמארטר. השמש נמוכה כמו בדצמבר. גוררים כדי לסובב, צובטים כדי להתקרב, ולוחצים על נקודה לפרטים, להתקרבות או למבט פוטוריאליסטי ב־Google Earth.</p></div>
+   <a class="btn" href="#home">→ חזרה לדשבורד</a>
+  </div>
+  <div class="mapwrap">
+   <div id="scene"><div class="mapfail" id="mapfail">טוען מפה תלת־ממדית…</div></div>
+   <div id="labels"></div>
+   <div class="mtools">
+    <select id="dayf" aria-label="סינון לפי יום"><option value="0">כל המקומות</option></select>
+    <button class="btn" id="reset" type="button">מבט כללי</button>
+    <button class="btn" id="tilt" type="button">מבט מלמעלה</button>
+    <button class="btn" id="night" type="button">מצב לילה</button>
+    <button class="btn" id="meBtn" type="button">אני</button>
+   </div>
+   <span class="hint">לחיצה על שם של מקום פותחת אותו בגוגל מפות · לחיצה על הנקודה: פרטים</span>
+   <div class="panel" id="panel" hidden><button class="x" id="px" aria-label="סגירה">×</button><div id="pbody"></div></div>
+   <div class="legend" id="legend"></div>
+   <div class="lines">
+    <div><i style="background:#5291ce"></i>RER B · שדה התעופה ↔ Saint‑Michel</div>
+    <div><i style="background:#f5c400"></i>RER C · לאורך הסן, עד האייפל</div>
+    <div><i style="background:#ffdf4a;opacity:.6"></i>מטרו 1 · שאנז־אליזה ↔ לובר ↔ מארה</div>
+    <div><i style="background:#c04191"></i>מטרו 4 · Saint‑Michel ↔ Gare du Nord</div>
+    <div><i style="background:#2f9e6b"></i>מטרו 12 · אורסיי ↔ מונמארטר</div>
+    <div><i style="background:#ff4f87"></i>מסלול היום (כשבוחרים יום)</div>
+    <div><i style="background:#ff3b3b"></i>עיגול אדום: אזור סכנה</div>
+   </div>
+  </div>
+  <p class="attr">נתוני מבנים, מים וגובה: IGN BD TOPO 3.5 (המכון הגאוגרפי הלאומי של צרפת), Licence Ouverte 2.0. קווי התחבורה מסומנים בקירוב.</p>
+  <div class="plist" id="plist"></div>
+ </div>
+</section>
+
+<style>
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:860px){.grid2,.grid3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:500}
+td.num{white-space:nowrap;font-weight:700}
+.sec{margin-top:6px;margin-bottom:18px}
+.app{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+.app .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font:400 18px 'Secular One';color:#fff}
+.app p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.list{display:grid;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.item b{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.item p{margin:4px 0 0;font-size:14px}
+.item .meta{margin-top:4px}
+.warnbox{background:var(--warnbg);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent);border-radius:18px;padding:18px}
+.warnbox h3{color:var(--warn)}
+.warnbox ul{margin:8px 0 0;padding-inline-start:20px}
+.warnbox li{margin:6px 0}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<section class="band" id="transport">
+ <div class="wrap">
+  <h2>תחבורה ומחירון</h2>
+  <p class="muted sec">מחירי 2026 הרשמיים. המלון נמצא בגדה השמאלית, דקה הליכה מתחנת Saint‑Michel Notre‑Dame (‏RER B ו־C, ומטרו 4).</p>
+  <div class="grid2">
+   <div class="card">
+    <h3>מהשדה ואליו</h3>
+    <table class="stack"><thead><tr><th>אפשרות</th><th>מחיר</th><th>זמן</th><th>הערה</th></tr></thead><tbody>
+     <tr><td>RER B ישיר ל־Saint‑Michel</td><td class="num">14 € לאדם</td><td class="nw">כ־40 דק׳</td><td>כרטיס ״Paris Région ↔ Aéroports״. כרטיס מטרו רגיל לא תקף לשדה</td></tr>
+     <tr><td>מונית רשמית (Taxi Parisien)</td><td class="num">65 € קבוע</td><td class="nw">45–60 דק׳</td><td>לגדה השמאלית, ובאותו מחיר בשני הכיוונים, ביום ובלילה. בלי תוספת על מזוודות. רק מתחנת המוניות המסומנת</td></tr>
+     <tr><td>Uber / Bolt / G7</td><td class="num">משתנה</td><td class="nw">45–60 דק׳</td><td>בדרך כלל קרוב למחיר המונית, ויכול לעלות בשעות עומס</td></tr>
+    </tbody></table>
+    <p class="small muted">הלוך־חזור לשניים ב־RER יוצא 56 €, ובמונית 130 €. בשבת, עם מזוודות, ואם יש שביתה, המונית שווה את זה.</p>
+   </div>
+   <div class="card">
+    <h3>בתוך העיר</h3>
+    <table class="stack"><thead><tr><th>כרטיס</th><th>מחיר</th><th>הערה</th></tr></thead><tbody>
+     <tr><td>מטרו‑רכבת‑RER (נסיעה)</td><td class="num">2.55 €</td><td>תקף שעתיים עם מעברים. לא תקף לשדות התעופה</td></tr>
+     <tr><td>אוטובוס‑טראם (נסיעה)</td><td class="num">2.05 €</td><td>מעבר ממטרו לאוטובוס מחייב כרטיס נוסף</td></tr>
+     <tr><td>כרטיס יומי</td><td class="num">12.30 €</td><td>משתלם מ־5 נסיעות ביום</td></tr>
+     <tr><td>מונית בעיר (מקסימום)</td><td class="num">4.48 € + 1.30 €/ק״מ</td><td>מינימום 8 €. מהמלון לאייפל בערך 15–20 €, תלוי בפקקים</td></tr>
+    </tbody></table>
+    <p class="small muted">אין יותר כרטיסי נייר. קונים באפליקציה (Bonjour RATP או IDF Mobilités) לטלפון, או טוענים כרטיס Navigo Easy בקופה.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="apps" style="padding-top:0">
+ <div class="wrap">
+  <h2>אפליקציות להוריד לפני הטיסה</h2>
+  <div class="grid3" style="margin-top:16px" id="appgrid"></div>
+ </div>
+</section>
+
+<section class="band" id="food" style="padding-top:0">
+ <div class="wrap">
+  <h2>קפה, מאפים ומסעדות · הבחירות שלה</h2>
+  <p class="muted sec">כל מקום נבחר כדי להשתלב במסלול של אותו יום, ולא רק בגלל שהוא מפורסם. אם המקום דורש זמן או תור, כתוב ליד.</p>
+  <div class="grid3" id="foodcols"></div>
+ </div>
+</section>
+
+<section class="band" id="stories" style="padding-top:0">
+ <div class="wrap">
+  <h2>מהסטוריז ששלחת · מה נכנס ולמה</h2>
+  <p class="muted sec">כל מקום מצילומי המסך נבדק בגוגל מפות: כתובת, שעות ודירוג. המקומות שמתאימים למסלול נכנסו לימים עצמם, והשאר מופיעים כאן, במפה וב״אם נשאר זמן״.</p>
+  <div class="grid3" id="storylist"></div>
+ </div>
+</section>
+
+<section class="band" id="noga" style="padding-top:0">
+ <div class="wrap">
+  <h2>הרשימה של נגה בגוגל מפות</h2>
+  <p class="muted sec">ברשימה המשותפת ״Want to go״ יש 326 מקומות, ו־189 מהם בפריז. כולם נכנסו למפה התלת־ממדית כשכבה צהובה בשם ״הרשימה של נגה״, שאפשר להדליק ולכבות. את המקומות שמתאימים למסלול בדקתי בגוגל (שעות פתיחה ודירוג) והכנסתי לימים עצמם. מקומות שכבר היו בדף מסומנים ★.</p>
+  <div class="grid3" id="nogalist"></div>
+ </div>
+</section>
+
+<section class="band" id="kosher" style="padding-top:0">
+ <div class="wrap">
+  <h2>כשר על הדרך</h2>
+  <p class="muted sec">הריכוז הכי נוח הוא ברחוב Rue des Rosiers במארה, 15 דקות הליכה מהמלון, והוא משולב במסלול של יום ראשון. ביום שישי אחה״צ ובשבת המקומות סגורים. כדאי לבדוק תעודת כשרות עדכנית על הדלת או באתר של בית הדין של פריז, כי פיקוח ושעות משתנים.</p>
+  <div class="grid3" id="kosherlist"></div>
+ </div>
+</section>
+
+<section class="band" id="booths" style="padding-top:0">
+ <div class="wrap">
+  <h2>תאי צילום אנלוגיים אמיתיים</h2>
+  <p class="muted sec">חברת Fotoautomat משקמת תאים מקוריים: 4 פוזות בשחור־לבן על נייר כימי, בערך 6 € לסשן, ופיתוח בתוך כמה דקות. התאים לפעמים עוברים מקום, אז כדאי לבדוק באתר שלהם לפני שהולכים.</p>
+  <div class="grid3" id="boothlist"></div>
+ </div>
+</section>
+
+<section class="band" id="night" style="padding-top:0">
+ <div class="wrap">
+  <h2>רופטופים, ברים ומועדונים</h2>
+  <p class="muted sec">בדצמבר רוב הגגות הפתוחים סגורים, ולכן בחרתי רק כאלה שפועלים בחורף, מחוממים או מכוסים.</p>
+  <div class="grid2" id="nightcols"></div>
+ </div>
+</section>
+
+<section class="band" id="safety" style="padding-top:0">
+ <div class="wrap">
+  <h2>סכנות ואזהרות</h2>
+  <div class="grid2" style="margin-top:16px">
+   <div class="warnbox">
+    <h3>מצב כללי בדצמבר 2026</h3>
+    <ul>
+     <li><b>רמת כוננות טרור גבוהה (Vigipirate):</b> תהיה בדיקת תיקים בכניסה למוזיאונים, לשווקי חג המולד ולקניונים. כדאי לבוא עם תיק קטן.</li>
+     <li><b>שביתות:</b> הודעת השביתה של עובדי הרכבות תקפה עד 15.12. ל־17–20.12 הוגשה גם הודעת שביתה בשדות התעופה של פריז, כלומר אחרי הטיסה שלכם, אבל כדאי לעקוב.</li>
+     <li><b>הפגנות:</b> בסופי שבוע יש לפעמים הפגנות במרכז העיר. אם נתקלים בהפגנה, פשוט מתרחקים.</li>
+     <li><b>ישראלים:</b> לפני הטיסה כדאי לבדוק את אזהרות המסע של המטה לביטחון לאומי. בעיר עצמה, מומלץ להצניע סמלים ושיחות בעברית רמה במקומות צפופים.</li>
+     <li><b>מזג אוויר:</b> 1°–8° ורוח. לארוז שכבות, כפפות, מטרייה קטנה ונעליים נגד מים. אבני המדרכה במונמארטר חלקלקות כשרטוב.</li>
+    </ul>
+    <p class="small">חירום: <b class="nw">112</b> · משטרה <b class="nw">17</b> · אמבולנס <b class="nw">15</b></p>
+   </div>
+   <div>
+    <div class="list" id="dangerlist"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.export{background:var(--blue);color:#fff;border-radius:22px;padding:clamp(18px,3vw,30px)}
+.export h2{color:#fff}
+.export .btn{background:#fff;color:#1f3fae;border-color:#fff}
+.export .btn.alt{background:transparent;color:#fff;border-color:#ffffff80}
+.export ol{margin:12px 0 0;padding-inline-start:22px}.export li{margin:4px 0}
+.export .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.toast{position:fixed;bottom:calc(120px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#121a33;color:#fff;padding:10px 18px;border-radius:12px;z-index:50;font-size:14px}
+.days-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.days-links a{background:#ffffff1f;border:1px solid #ffffff55;color:#fff;border-radius:999px;padding:8px 14px;text-decoration:none;font-size:14px}
+footer{font-size:13px;color:var(--mute)}
+footer a{color:var(--mute)}
+</style>
+<section class="band" id="export" style="padding-top:0">
+ <div class="wrap">
+  <div class="export">
+   <h2>להעלות את כל התיוגים לגוגל מפות</h2>
+   <p style="margin:8px 0 0;opacity:.9">יש קובץ KML עם כל <span id="pcount"></span> המקומות, מחולקים לשכבות לפי סוג (מוזיאונים, קפה, כשר ועוד). בנוסף יש בו שכבה של <b>אזורים מסוכנים מסומנים כשטחים אדומים</b> על המפה, עם הסבר בכל אזור. מייבאים אותו פעם אחת ל־Google My Maps, ומשם הוא מופיע באפליקציית גוגל מפות בטלפון.</p>
+   <ol>
+    <li>מורידים את הקובץ בכפתור למטה. אם ההורדה חסומה, אפשר להעתיק את התוכן ולשמור אותו כקובץ ‎fon-fon-paris.kml.</li>
+    <li>נכנסים במחשב ל־<a href="https://www.google.com/mymaps" style="color:#fff">google.com/mymaps</a>, לוחצים ״יצירת מפה חדשה״ ואז ״ייבוא״, ובוחרים את הקובץ.</li>
+    <li>בטלפון: גוגל מפות ← ״שמורים״ ← ״מפות״, והמפה ״פון ופון בפריז״ תופיע שם עם כל הנקודות.</li>
+   </ol>
+   <div class="row">
+    <button class="btn" id="dlkml" type="button" hidden>הורדת קובץ KML</button>
+    <button class="btn alt" id="cpkml" type="button">העתקת KML</button>
+    <button class="btn alt" id="cpcsv" type="button">העתקת CSV (לגיליון / My Maps)</button>
+   </div>
+   <p style="margin:18px 0 0;font-weight:700">רק האזורים המסוכנים, כשכבה נפרדת שאפשר להדליק ולכבות:</p>
+   <div class="row" style="margin-top:8px">
+    <button class="btn" id="dldz" type="button" hidden>הורדת שכבת הסכנות (KML)</button>
+    <button class="btn alt" id="cpdz" type="button">העתקת שכבת הסכנות</button>
+   </div>
+   <p style="margin:18px 0 0;font-weight:700">או בלי ייבוא בכלל, מסלול כל יום נפתח ישירות בגוגל מפות:</p>
+   <div class="days-links" id="daylinks"></div>
+  </div>
+  <footer style="margin-top:28px">
+   <p><b>המקורות ששימשו לבדיקה (מחירים ושעות נכונים ל־6.12.2026, כדאי לוודא לפני היציאה):</b>
+   <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F34349">תעריפי מוניות (service-public.fr)</a> ·
+   <a href="https://www.ratp.fr/en/titres-et-tarifs/ticket-metro-train-rer">כרטיסי RATP</a> ·
+   <a href="https://www.iledefrance-mobilites.fr/en/tickets-fares/detail/paris-region-airports-ticket">כרטיס שדה התעופה</a> ·
+   <a href="https://www.louvre.fr/en/visit">הלובר</a> ·
+   <a href="https://www.musee-orsay.fr/fr/visite">אורסיי</a> ·
+   <a href="https://www.toureiffel.paris/fr/tarifs-janv-2026">מגדל אייפל</a> ·
+   <a href="https://www.paris.fr/evenements/edition-2026-de-la-magie-de-noel-des-tuileries-127134">שוק טווילרי</a> ·
+   <a href="https://www.deplacementspros.com/transport/greve-du-1er-decembre-un-impact-limite-pour-les-voyageurs">הודעת שביתה ברכבות</a> ·
+   <a href="https://parisjetaime.com/eng/article/get-a-rooftop-seat-view-a938">רופטופים</a> ·
+   <a href="https://www.pariszigzag.fr/top-redac/photobooths-paris/">תאי צילום</a></p>
+   <p>התחזית מ־6.12 מגיעה עד שבת 12.12. לשאר הימים מוצג ממוצע עונתי. כדאי לבדוק שוב ביום חמישי.</p>
+  </footer>
+ </div>
+</section>
+
+<aside class="live" id="live" aria-live="polite"><button class="lhd" id="liveHd" type="button">חי עכשיו: מיקום, לו״ז ומזג אוויר <span id="liveMini"></span></button><div id="liveBody"></div></aside>
+<div class="toast" id="toast" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const CAT={
+ hotel:{n:'המלון',c:'#ffffff'},museum:{n:'מוזיאונים',c:'#7aa2ff'},view:{n:'אתרים ונופים',c:'#f2c14e'},photo:{n:'נקודות צילום',c:'#ff9de2'},
+ booth:{n:'תאי צילום אנלוגיים',c:'#d9dde8'},cafe:{n:'בתי קפה',c:'#d3a273'},pastry:{n:'מאפים וקינוחים',c:'#ff4f87'},food:{n:'מסעדות',c:'#ff8a3d'},
+ kosher:{n:'כשר',c:'#4fd1c5'},bar:{n:'רופטופים וברים',c:'#b388ff'},club:{n:'מועדונים וג׳אז',c:'#8f6bff'},xmas:{n:'שווקי חג המולד',c:'#5ee38a'},noga:{n:'הרשימה של נגה',c:'#ffd166'},danger:{n:'סכנות',c:'#ff3b3b'}
+};
+// id, name, google query, lat, lng, category, tip, hours/price
+const PL=[
+ ['hotel','Royal Saint Michel','Hotel Royal Saint Michel, 3 Boulevard Saint-Michel, 75005 Paris',48.8530,2.3437,'hotel','הבסיס שלכם. צ׳ק־אין מ־15:00, צ׳ק־אאוט עד 11:00. RER B ו־C ומטרו 4 במרחק דקה.','3 Bd Saint‑Michel'],
+ ['louvre','מוזיאון הלובר','Musée du Louvre, Paris',48.8606,2.3376,'museum','להזמין חלון זמן מראש. כדאי להתחיל במונה ליזה מוקדם, ואחריה ניקה מסמותרקי ודירות נפוליאון.','32 € (לא־אירופאים) · 9:00–18:00 · סגור בשלישי'],
+ ['orsay','מוזיאון אורסיי','Musée d\'Orsay, Paris',48.8600,2.3266,'museum','האימפרסיוניסטים בקומה 5, ותמונת השעון הענק מבפנים.','16 € באונליין · 9:30–18:00 · סגור בשני'],
+ ['eiffel','מגדל אייפל','Tour Eiffel, Paris',48.8584,2.2945,'view','לקנות רק באתר הרשמי. בכל שעה עגולה אחרי החשכה המגדל מנצנץ 5 דקות.','פסגה במעלית 36.70 € · קומה 2 23.50 €'],
+ ['nd','קתדרלת נוטרדאם','Cathédrale Notre-Dame de Paris',48.8530,2.3499,'view','הכניסה חינם (התור זז מהר, ואפשר להזמין חלון זמן). 6 דק׳ הליכה מהמלון.','חינם'],
+ ['sacre','בזיליקת סקרה־קר','Basilique du Sacré-Cœur de Montmartre',48.8867,2.3431,'view','התצפית הכי יפה על העיר, וחינם. במדרגות יש נוכלי צמידים, אז פשוט ממשיכים ללכת.','חינם'],
+ ['arc','שער הניצחון','Arc de Triomphe, Paris',48.8738,2.2950,'view','הגג בלילה, מול השאנז־אליזה המואר. כדאי לבדוק מחיר ושעות באתר.','מחיר ושעות: באתר הרשמי'],
+ ['garnier','אופרה גרנייה','Palais Garnier, Paris',48.8720,2.3316,'museum','סיור עצמאי באולם המוזהב ובגרם המדרגות. אחד המקומות הכי מצולמים בעיר.','מחיר: באתר'],
+ ['galeries','גלרי לאפייט · כיפה ומרפסת גג','Galeries Lafayette Haussmann, Paris',48.8738,2.3320,'view','כיפת הוויטראז׳ עם עץ חג המולד הענק, ומרפסת גג חינמית עם נוף לאייפל ולאופרה.','גג חינם'],
+ ['pyramide','פירמידת הלובר · שעה כחולה','Pyramide du Louvre, Paris',48.8611,2.3358,'photo','הפירמידה מוארת, לפני שהמוזיאון נפתח ולפני ההמונים. הרחבה פתוחה תמיד.',''],
+ ['troca','טרוקדרו · זריחה','Trocadéro, Paris',48.8616,2.2893,'photo','הצילום הקלאסי של האייפל. בזריחה (~08:40) כמעט אין אנשים.',''],
+ ['birhakeim','גשר ביר־חכים','Pont de Bir-Hakeim, Paris',48.8556,2.2875,'photo','שדרת העמודים מתחת למטרו העילי, עם האייפל מאחור.',''],
+ ['camoens','שדרת קמואנס','Avenue de Camoens, Paris',48.8601,2.2867,'photo','מדרגות ומעקה עם נוף לאייפל, בלי ההמונים של טרוקדרו.',''],
+ ['pontalex','גשר אלכסנדר השלישי','Pont Alexandre III, Paris',48.8639,2.3136,'photo','הגשר המוזהב בשקיעה (~16:55), עם האייפל ברקע.',''],
+ ['pontneuf','פון נף · פון דז אר','Pont Neuf, Paris',48.8572,2.3412,'photo','שקיעה על הסן, 5 דק׳ מהמלון.',''],
+ ['palaisroyal','עמודי בורן · פאלה רויאל','Colonnes de Buren, Palais-Royal, Paris',48.8635,2.3370,'photo','עמודים בשחור־לבן, צילום זוגי מושלם.','חינם'],
+ ['abreuvoir','רחוב ל׳אברוואר ולה מזון רוז','La Maison Rose, 2 Rue de l\'Abreuvoir, Paris',48.8873,2.3398,'photo','הבית הוורוד של מונמארטר. אפשר גם קפה בפנים.',''],
+ ['cremieux','רחוב קרמיה','Rue Crémieux, Paris',48.8470,2.3708,'photo','רחוב צבעוני. זה רחוב מגורים, אז בשקט.','בונוס'],
+ ['shakespeare','שייקספיר אנד קומפני + קפה','Shakespeare and Company, 37 Rue de la Bûcherie, Paris',48.8526,2.3471,'cafe','חנות הספרים האגדית מול נוטרדאם, עם בית קפה צמוד. 3 דק׳ מהמלון.',''],
+ ['flore','קפה דה פלור','Café de Flore, 172 Boulevard Saint-Germain, Paris',48.8541,2.3326,'cafe','ארוחת בוקר פריזאית קלאסית. ממש ליד: Les Deux Magots.','יקר אבל חוויה'],
+ ['kitsune','קפה קיטסונה · פאלה רויאל','Café Kitsuné Palais Royal, Paris',48.8645,2.3375,'cafe','קפה מעולה בגני הארמון, ליד העמודים.',''],
+ ['tenbelles','Ten Belles','Ten Belles, 10 Rue de la Grange aux Belles, Paris',48.8717,2.3647,'cafe','קפה ספשלטי ליד תעלת סן־מרטן.',''],
+ ['boot','Boot Café','Boot Café, 19 Rue du Pont aux Choux, Paris',48.8618,2.3645,'cafe','בית קפה זעיר בחנות סנדלר ישנה, ומאוד צילומי. מקומות ישיבה מעטים.',''],
+ ['carette','Carette Trocadéro','Carette, 4 Place du Trocadéro, Paris',48.8630,2.2875,'pastry','סלון תה עם מקרונים וארוחת בוקר מול האייפל.',''],
+ ['consulat','Le Consulat','Le Consulat, 18 Rue Norvins, Paris',48.8866,2.3397,'cafe','הקפה הפינתי הכי מצולם במונמארטר.',''],
+ ['dupain','Du Pain et des Idées','Du Pain et des Idées, 34 Rue Yves Toudic, Paris',48.8710,2.3630,'pastry','״אסקרגו״ פיסטוק־שוקולד, אחד המאפים המפורסמים בעיר.','פתוח שני–שישי בלבד'],
+ ['grolet','Cédric Grolet Opéra','Cédric Grolet Opéra, 35 Avenue de l\'Opéra, Paris',48.8680,2.3335,'pastry','פירות מפוסלים ומאפים של שף הקונדיטוריה המפורסם. יש תור.','בדקו שעות'],
+ ['herme','Pierre Hermé · Bonaparte','Pierre Hermé, 72 Rue Bonaparte, Paris',48.8513,2.3330,'pastry','מקרונים ואיספהאן. מעולה כמתנה למזוודה.',''],
+ ['angelina','Angelina Rivoli','Angelina, 226 Rue de Rivoli, Paris',48.8650,2.3285,'pastry','השוקו החם העבה והמפורסם, ומון בלאן. ליד שוק הטווילרי.','תור'],
+ ['stohrer','Stohrer','Stohrer, 51 Rue Montorgueil, Paris',48.8655,2.3470,'pastry','הקונדיטוריה הוותיקה בפריז (1730), ברחוב אוכל תוסס.','בונוס'],
+ ['chartier','Bouillon Chartier','Bouillon Chartier Grands Boulevards, 7 Rue du Faubourg Montmartre, Paris',48.8720,2.3435,'food','אולם בל־אפוק משנת 1896 עם מטבח צרפתי קלאסי זול. אין הזמנות, והתור זז מהר.','€'],
+ ['entrecote','Le Relais de l\'Entrecôte','Le Relais de l\'Entrecôte, 20 Rue Saint-Benoît, Paris',48.8545,2.3330,'food','מנה אחת: אנטריקוט, רוטב סודי וצ׳יפס. 10 דק׳ הליכה מהמלון.','€€'],
+ ['pinkmamma','Pink Mamma','Pink Mamma, 20bis Rue de Douai, Paris',48.8815,2.3330,'food','איטלקי אינסטגרמי ב־4 קומות, בדרך למטה ממונמארטר.','כדאי להזמין'],
+ ['ruecler','רחוב קלר','Rue Cler, Paris',48.8560,2.3065,'food','רחוב שוק עם גבינות, מאפיות ובתי קפה, קרוב לאייפל.',''],
+ ['trainbleu','Le Train Bleu','Le Train Bleu, Gare de Lyon, Paris',48.8448,2.3735,'food','המסעדה הכי מפוארת בתחנת רכבת בעולם.','בונוס · €€€'],
+ ['asfal','L\'As du Fallafel','L\'As du Fallafel, 34 Rue des Rosiers, Paris',48.8574,2.3590,'kosher','הפלאפל הכי מפורסם בפריז. תור ארוך, אבל הוא זז.','סגור שישי אחה״צ ושבת'],
+ ['alfi','Alfi','Alfi, 30 Rue du Roi de Sicile, Paris',48.8563,2.3580,'kosher','סנדוויצ׳ים ופסטרמה במארה.','א׳–ה׳ 11:30–23:00 · ו׳ עד 15:30'],
+ ['murciano','Murciano','Murciano, 16 Rue des Rosiers, Paris',48.8568,2.3605,'kosher','מאפייה כשרה ותיקה עם עוגות ומאפים יהודיים.','בדקו תעודה'],
+ ['tourdargent','לה טור ד׳ארז׳ן · גג חורף','La Tour d\'Argent, 15 Quai de la Tournelle, Paris',48.8500,2.3549,'bar','גן חורף זמני בקומה 7 עם קוקטיילים חמים, שוקו ווופלים, מול נוטרדאם המוארת. 8 דק׳ מהמלון.','חמישי–שבת · עד 26.12'],
+ ['terrass','Terrass״ Hotel · מונמארטר','Terrass Hotel rooftop, 12-14 Rue Joseph de Maistre, Paris',48.8862,2.3330,'bar','גג מחומם עם נוף על כל פריז. מקום מעט, אז כדאי להגיע מוקדם.','כל יום מ־15:30'],
+ ['perchoir','Le Perchoir Ménilmontant','Le Perchoir, 14 Rue Crespin du Gast, Paris',48.8655,2.3830,'bar','אחד הגגות הכי פופולריים בעיר, עם קהל צעיר.','שני–שבת 18:00–02:00'],
+ ['kong','Kong','Kong, 1 Rue du Pont Neuf, Paris',48.8592,2.3428,'bar','בר מסעדה תחת כיפת זכוכית מעל הסן. 5 דק׳ מהמלון.',''],
+ ['lrd','Little Red Door','Little Red Door, 60 Rue Charlot, Paris',48.8630,2.3625,'bar','בר קוקטיילים שמדורג בין הטובים בעולם.','ערב'],
+ ['huchette','Caveau de la Huchette','Caveau de la Huchette, 5 Rue de la Huchette, Paris',48.8528,2.3462,'club','מרתף ג׳אז וסווינג מהמאה ה־16, 2 דק׳ מהמלון. רוקדים כל ערב.','כל ערב'],
+ ['rex','Rex Club','Rex Club, 5 Boulevard Poissonnière, Paris',48.8706,2.3475,'club','מקדש הטכנו של פריז.','בעיקר חמישי–שבת'],
+ ['bellevilloise','La Bellevilloise','La Bellevilloise, 19 Rue Boyer, Paris',48.8681,2.3887,'club','מועדון, הופעות ומסיבות בבלוויל.','בדקו תוכנייה'],
+ ['badaboum','Badaboum','Badaboum, 2bis Rue des Taillandiers, Paris',48.8545,2.3740,'club','מועדון אלקטרוני קטן ליד הבסטיליה.','סופ״ש'],
+ ['fotostudio','Fotoautomat Studio · מונמארטר','Fotoautomat, 53 Rue des Trois Frères, Paris',48.8849,2.3404,'booth','התא האנלוגי המפורסם ביותר בעיר, בשחור־לבן.','~6 €'],
+ ['palaistokyo','Palais de Tokyo','Palais de Tokyo, 13 Avenue du Président Wilson, Paris',48.8641,2.2970,'booth','תא וינטג׳ ותיק במוזיאון לאמנות עכשווית, 10 דק׳ מהאייפל.',''],
+ ['samaritaine','Samaritaine · Café Caché','La Samaritaine, 9 Rue de la Monnaie, Paris',48.8590,2.3423,'booth','תא בכלבו המשוחזר מעל הסן. הכי קרוב למלון.',''],
+ ['centquatre','Le Centquatre','Le Centquatre, 5 Rue Curial, Paris',48.8899,2.3710,'booth','תא בתוך מרכז תרבות, דרך Café Caché.','בונוס'],
+ ['bonton','Bonton · Filles du Calvaire','Bonton, 5 Boulevard des Filles du Calvaire, Paris',48.8625,2.3665,'booth','תא וינטג׳ בחנות קונספט במארה.','שני–שבת 10:00–19:00'],
+ ['tuileries','שוק חג המולד · טווילרי','Marché de Noël des Tuileries, Paris',48.8640,2.3255,'xmas','95 ביתנים, החלקה על הקרח וגלגל ענק בגובה כמעט 80 מ׳.','כל יום 11:00–23:30 · עד 3.1'],
+ ['champs','שוק חג המולד · שאנז־אליזה','Jardins des Champs-Élysées, Paris',48.8672,2.3140,'xmas','השוק חזר אחרי 10 שנים. בערב השדרה מוארת.','עד 4.1'],
+ ['ndmarket','שוק חג המולד · נוטרדאם','Square René Viviani, Paris',48.8522,2.3473,'xmas','שוק קטן ואינטימי, 3 דק׳ מהמלון.','עד 27.12'],
+ ['madonna','Madonna · אוסטריה מילאנזית','Madonna, 52 Rue La Fayette, 75009 Paris',48.8753,2.3425,'food','מסעדה איטלקית מצפון איטליה, בעיצוב בראסרי מילאנזית עם 150 מקומות. אין פיצות. אוסו בוקו, שניצל מילאנזה וטירמיסו שמכינים ליד השולחן.','ברצף 12:00–23:00 · עסקית 21/30 € (חול, עד 15:00) · ערב ~60 € לאדם'],
+ ['kozy','Kozy Notre‑Dame · בראנץ׳','Kozy Notre Dame, 6 Rue du Petit Pont, 75005 Paris',48.8527,2.3466,'cafe','בראנץ׳ כל היום, 2 דק׳ מהמלון. פנקייקים, אגז בנדיקט, טוסט סטרצ׳טלה ומאצ׳ה. אין הזמנות, ובסופ״ש יש תור.','מנות מ־9 € · ~10–20 € לאדם'],
+ ['hando','Hando · הנד־רולים','Hando Parisian Handroll, 89 Rue de Sèvres, 75006 Paris',48.8477,2.3200,'food','בר הנד־רולים יפני־קליפורני ליד הבון מרשה. הכי שווה לשבת מול הבר. יש סניפים גם בוונדום, בפיגאל וברחוב Bretagne במארה.','12:00–15:00, 19:00–22:00 · רול 6–15 € · פתיחה 6–19 €'],
+ ['piedcochon','Au Pied de Cochon · מרק בצל','Au Pied de Cochon, 6 Rue Coquillière, 75001 Paris',48.8635,2.3438,'food','בראסרי של לה האל, פתוחה 24 שעות ביממה מאז 1947. מרק הבצל הגרטינה הוא המנה הכי מזוהה איתה.','24/7 · מרק בצל ~10 € · ממוצע 40–60 €'],
+ ['creperie','Crêperie des Arts · קרפים','Crêperie des Arts, 27 Rue Saint-André des Arts, 75006 Paris',48.853255,2.3423315,'pastry','מהאינסטגרם (ellevousguide): קרפרייה בניהול משפחתי מאז 1973, 3 דק׳ הליכה מהמלון. בגוגל מפות: ‎4.4 מתוך 1,590 ביקורות. מהביקורות: המתוקים מעולים, במיוחד חמאה־סוכר וקרמל מלוח. את הגלטים המלוחים מכינים מכוסמת, ויש מי שאוהב אותם פחות.','כל יום 12:00–23:00 · מתוק לטייק־אווי ~3–5 € · גלט 4.50–13.90 € · עסקית 14.50 € (א׳–ה׳ 12:00–15:00)'],
+ ['mamiche','Mamiche · בבקה ושוקולד','Mamiche, 45 Rue Condorcet, 75009 Paris',48.88009,2.34354,'pastry','מהאינסטגרם (theoyapping) ומהרשימה של נגה. מאפייה שכונתית שמפורסמת בבבקה, בפן או שוקולה ובעוגיות. בגוגל ‎4.6 מתוך 2,857 ביקורות. בסופ״ש יש תורים.','ג׳–ו׳ 08:00–20:00 · ש׳ 08:00–19:00 · סגור א׳–ב׳'],
+ ['alain','Chez Alain Miam Miam · סנדוויץ׳','Chez Alain Miam Miam, 26 Rue Charlot, 75003 Paris',48.8619,2.3626,'food','מהאינסטגרם (ellevousguide): ״הסנדוויץ׳ הכי טוב בפריז״. באגט שמרכיבים לבד, עם גבינות ותוספות על פלנצ׳ה. בגוגל ‎4.1 מתוך 3,273 ביקורות. בתגובות: תור ארוך, ויש מי שהתאכזב.','סנדוויץ׳ ~13.50 € · ד׳–א׳ 09:00–17:00 · סגור ב׳–ג׳'],
+ ['rosie','Brasserie Rosie (לשעבר À la Mode)','Brasserie Rosie, 53 Rue du Faubourg Saint-Antoine, 75011 Paris',48.8522,2.3735,'food','מהאינסטגרם (ellevousguide) כ־Brasserie à la Mode. היום גוגל מציג בכתובת הזו את Brasserie Rosie, ‎4.7 מתוך 8,482 ביקורות. בראסרי עם פסטה כמהין ומק אנד צ׳יז. כדאי להזמין.','לפי הפוסט: ראשונות 4–10 € · עיקריות 13–20 € · קינוחים 5–8 € · צהריים וערב (18:45–22:30)'],
+ ['janou','Chez Janou · מוס שוקולד','Chez Janou, 2 Rue Roger Verlomme, 75003 Paris',48.85672,2.36720,'food','מהרשימה של נגה, ואולי זה ה־"Chez Zano"? ביסטרו פרובנסלי ליד כיכר וואז׳, מפורסם בקערת מוס השוקולד הענקית. בגוגל ‎4.3 מתוך 9,580 ביקורות.','פתוח עד 02:00 בלילה (לפי גוגל)'],
+ ['bomie','BO&MIE Saint‑Michel','Boulangerie BO&MIE, 7 Boulevard Saint-Michel, 75005 Paris',48.85243,2.34391,'pastry','מהרשימה של נגה. מאפייה צמודה למלון, עם קרואסונים ומאפים מושקעים לבוקר. בגוגל ‎3.9 מתוך 2,562 ביקורות.','ב׳–ש׳ 07:30–20:00 · א׳ 08:00–20:00'],
+ ['liberte','Boulangerie LIBERTÉ','Boulangerie Liberté, 40 Rue Saint-André des Arts, 75006 Paris',48.85344,2.34129,'pastry','מהרשימה של נגה. מאפייה 3 דק׳ מהמלון. בגוגל ‎4.1 מתוך 885 ביקורות.','ב׳–ש׳ 07:30–20:00 · א׳ 08:30–17:00'],
+ ['creme','La Crème de Paris · גלידה ושוקו','La Crème de Paris Notre-Dame, 1 Quai Saint-Michel, 75005 Paris',48.85305,2.34654,'pastry','מהרשימה של נגה. גלידה ושוקו חם מול נוטרדאם, דקה מהמלון. בגוגל ‎4.8 מתוך 22,104 ביקורות, הדירוג הכי גבוה ברשימה.','א׳–ה׳ 08:00–24:00 · ו׳–ש׳ 08:00–01:30'],
+ ['loir','Le Loir dans la Théière','Le Loir dans la Théière, 3 Rue des Rosiers, 75004 Paris',48.85623,2.36108,'cafe','מהרשימה של נגה. סלון תה עם עוגות לימון מרנג ענקיות, ברחוב Rosiers. בגוגל ‎4.3 מתוך 3,424 ביקורות.','כל יום 09:00–19:30'],
+ ['groletcafe','Cédric Grolet Café','Cedric Grolet Café, 6 Rue Danielle Casanova, 75002 Paris',48.86773,2.33305,'pastry','מהרשימה של נגה. בית הקפה של Grolet, ופתוח גם בשני ובשלישי, כשהחנות באופרה סגורה. בגוגל ‎3.7 מתוך 1,212 ביקורות, נמוך מהחנות.','כל יום 09:00–18:00'],
+ ['eclair','L\'Éclair de Génie · לאפייט גורמה','L\'Eclair De Génie, Galeries Lafayette Le Gourmet, 35 Bd Haussmann, Paris',48.87315,2.33041,'pastry','מהרשימה של נגה. אקלרים צבעוניים בקומת הגורמה של גלרי לאפייט. בגוגל ‎3.5 מתוך 552 ביקורות.','ב׳–ש׳ 09:30–21:30 · א׳ 11:00–20:00'],
+ ['enfants','Marché des Enfants Rouges','Marché des Enfants Rouges, 39 Rue de Bretagne, 75003 Paris',48.86275,2.36200,'food','מהרשימה של נגה. השוק המקורה הוותיק בפריז (1628), עם דוכני אוכל מכל העולם. בגוגל ‎4.4 מתוך 5,496 ביקורות.','ג׳–ש׳ 08:30–20:30 (ה׳ עד 21:30) · א׳ עד 17:00 · סגור ב׳'],
+ ['entrecoteparis','L\'Entrecôte de Paris · מריניאן','L\'Entrecôte de Paris, 29 Rue de Marignan, 75008 Paris',48.86962,2.30646,'food','מהרשימה של נגה. מתחרה של Relais de l\'Entrecôte, ליד השאנז־אליזה, עם אותה נוסחה של אנטריקוט, רוטב וצ׳יפס. בגוגל ‎4.0 מתוך 8,379 ביקורות.','כל יום 11:30–23:00 (ו׳–א׳ עד 23:30)'],
+ ['matcha','Matcha Social Club','Matcha Social Club, 39 Rue des Petits Champs, 75001 Paris',48.86686,2.33629,'cafe','מהרשימה של נגה. בר מאצ׳ה 5 דק׳ מפאלה רויאל. בגוגל ‎4.4 מתוך 982 ביקורות.','ב׳–ו׳ 09:00–20:30 · ש׳–א׳ 10:00–20:30'],
+ ['cafebleu','Café Bleu · מרק בצל ״בלון״','Café Bleu, 34 Avenue de Villiers, 75017 Paris',48.8836,2.3066,'food','המקום החדש מהאינסטגרם: מרק בצל ״מונגולפייר״, מכוסה בכיפת בצק עלים תפוחה וזהובה, עם גבינת קונטה ורוטב עגל. גם הקורדון בלו שלהם נחשב מהטובים בפריז.','כל יום 08:00–24:00'],
+ ['lateral','Café Latéral · מול שער הניצחון','Café Latéral, 4 Avenue Mac-Mahon, 75017 Paris',48.8752,2.2948,'food','בראסרי 100 מטר משער הניצחון, עם מרפסת שמשקיפה עליו. מרק בצל קלאסי, ובוקר טוב.','כל יום 07:00–02:00 · 10–30 €'],
+ ['d_troca','טרוקדרו ואייפל · כייסים ונוכלים','Trocadéro, Paris',48.8592,2.2920,'danger','עצומות ״לחירשים״, משחק הקליפות, צמידים ומוכרי רחוב. לא לעצור ולא לחתום, ולשמור טלפונים בכיס קדמי.',''],
+ ['d_sacre','מדרגות סקרה־קר · צמידים','Sacré-Cœur, Paris',48.8853,2.3431,'danger','״קושרים״ צמיד על היד ודורשים כסף. לא להושיט יד. אפשר לעלות ברכבל (כרטיס מטרו).',''],
+ ['d_nord','גאר די נור · בלילה','Gare du Nord, Paris',48.8809,2.3553,'danger','התחנה והרחובות סביבה פחות נעימים בשעות הלילה. לעבור בה ולא להסתובב.',''],
+ ['d_chatelet','שאטלה־לה־האל · כייסים','Châtelet-Les Halles, Paris',48.8620,2.3465,'danger','צומת הרכבות הגדול בעיר, עם כייסים בשעות עומס ובלילה. בדרך הביתה עדיף להישאר על קו 4 או RER B ישירות.',''],
+ ['d_stalingrad','סטלינגרד ולה שאפל · להימנע בלילה','Stalingrad, Paris',48.8840,2.3660,'danger','אזור עם בעיית סמים ידועה. לא להגיע אליו בשעות החשכה.',''],
+ ['d_pigalle','פיגאל וברבס · מאוחר בלילה','Pigalle, Paris',48.8822,2.3373,'danger','מלכודות תיירים בברים, ובלילה יש כייסים. ביום זה בסדר.',''],
+ ['d_champs','שאנז־אליזה ושווקים · צפיפות','Champs-Élysées, Paris',48.8698,2.3076,'danger','צפיפות בשווקי חג המולד ובמטרו 1, ועם זה כייסים. תיק עם רוכסן מקדימה.',''],
+ ['d_nd','רחבת נוטרדאם · עצומות וכייסים','Parvis Notre-Dame, Paris',48.8533,2.3480,'danger','נערות עם ״עצומות״ וכייסים בתור לכניסה. לא לעצור ולא לחתום.',''],
+ ['d_stmichel','כיכר סן־מישל ולה הושט · בלילה','Place Saint-Michel, Paris',48.8530,2.3448,'danger','ממש ליד המלון. בלילה צפוף, יש כייסים ומלצרים שמושכים לקוחות. לא להשאיר טלפון על שולחן בחוץ.',''],
+ ['d_louvre','הלובר והקרוסל · נוכלים','Cour Napoléon, Louvre, Paris',48.8610,2.3350,'danger','עצומות, תרגיל ״מצאתי טבעת״, כייסים בתור, ומוכרי כרטיסים מזויפים. קונים כרטיסים רק באתר הרשמי.',''],
+ ['d_opera','אופרה וגלרי לאפייט · צפיפות','Galeries Lafayette, Paris',48.8728,2.3325,'danger','בעונת קניות החג יש צפיפות, ועם זה כייסים, גם במדרגות הנעות ובמטרו.',''],
+ ['d_champdemars','שאן דה מארס · אחרי החשכה','Champ de Mars, Paris',48.8556,2.2986,'danger','בפינות החשוכות של הפארק בלילה כדאי לא להסתובב. אחרי הנצנוץ חוזרים ב־RER C.',''],
+ ['grandpalais','Grand Palais des Glaces · החלקה על הקרח','Grand Palais, 3 Avenue du Général Eisenhower, 75008 Paris',48.86542,2.31356,'xmas','משטח החלקה ענק מתחת לכיפת הזכוכית של הגרנד פלה, עם ירח ענק ותאורה. ‏@seb_hed קרא לזה ״המקום הכי יפה בפריז״. כרטיסים רק באינטרנט, ונגמרים מהר. מגיב אחד כתב שחיכה בתור שעות, ולכן להגיע בתחילת הסשן. ערב (20:00–02:00): ‏39 €.','בוקר 27 € · צהריים 32 € · ערב 39 €'],
+ ['alsace','שוק חג המולד האלזסי · גאר דה ל׳אסט','Marché de Noël alsacien, Parvis de la Gare de l\'Est, 75010 Paris',48.87590,2.35850,'xmas','השוק האלזסי הוותיק בפריז: בייגלה, יין חם וגבינות. רק עד 18.12, ו־8 דק׳ הליכה מ־Du Pain et des Idées.','חינם · 2–18.12'],
+ ['poulbot','Le Poulbot · מרק בצל במונמארטר','Le Poulbot, 3 Rue Poulbot, 75018 Paris',48.88693,2.33997,'food','מהפוסט ״5 מקומות למרק בצל״. ביסטרו צמוד לכיכר הציירים. בגוגל 4.7 מ־8,800 ביקורות. פתוח ברצף 12:00–22:00.','€€'],
+ ['vosges','Bistrot des Vosges · מרק בצל','Bistrot des Vosges, 31 Boulevard Beaumarchais, 75004 Paris',48.85573,2.36822,'food','מהפוסט ״5 מקומות למרק בצל״, ליד כיכר הווז׳. בגוגל 4.5. פתוח ברצף 12:00–22:00.','€€'],
+ ['merveilleux','Aux Merveilleux de Fred','Aux Merveilleux de Fred, 1 Rue de l\'Ancienne Comédie, 75006 Paris',48.85357,2.33856,'pastry','בריוש שוקולד צ׳יפס ועוגות מרנג וקצפת, מהמפה של @traveliri. 5 דק׳ הליכה מהמלון. בגוגל 4.6.','€'],
+ ['takuto','Takuto · סושי','Takuto, 71 Rue de Seine, 75006 Paris',48.85414,2.33704,'food','בר סושי (טונה) מ־@traveliri, 8 דק׳ מהמלון. בגוגל 4.3. סגור בשני.','€€'],
+ ['pralus','Pralus · פרלולין','Pralus, 44 Rue Cler, 75007 Paris',48.85622,2.30656,'pastry','הבריוש הוורוד עם פרלין, מ־@traveliri. נמצא ממש ברחוב קלר, שנמצא במסלול של שלישי.','€'],
+ ['crusbourgogne','Aux Crus de Bourgogne · בף בורגיניון','Aux Crus de Bourgogne, 3 Rue Bachaumont, 75002 Paris',48.86583,2.34657,'food','ביסטרו קלאסי, בף בורגיניון ופירה, מ־@traveliri. בגוגל 4.6. ליד רחוב מונטורגיי.','€€'],
+ ['gaillon','La Fontaine Gaillon','La Fontaine Gaillon, 1 Rue de la Michodière, 75002 Paris',48.86906,2.33440,'food','ארוחת ערב מול מזרקה מוארת, מ־@traveliri. בגוגל 4.6. 7 דק׳ מהאופרה. פתוח עד 02:00.','€€€'],
+ ['pedone','Pedone · גלידת טירמיסו','Pedone, 51 Rue des Petits Champs, 75001 Paris',48.86710,2.33503,'pastry','מהרשימה ״10 קינוחים״ של נדב בורנשטיין: גלידה־טירמיסו שמרכיבים מולך. 4 דק׳ מפאלה רויאל. פתוח מ־13:00.','€'],
+ ['bachir','Bachir · גלידה לבנונית','Bachir, 58 Rue Rambuteau, 75003 Paris',48.86179,2.35145,'pastry','גלידה נמתחת עם המון פיסטוק (מ״10 קינוחים״). בגוגל 4.4 מ־8,600 ביקורות. במארה, ליד מרכז פומפידו.','€'],
+ ['chapon','Chapon · מוס שוקולד בגביע','Chapon, 56 Rue Tiquetonne, 75002 Paris',48.86493,2.34644,'pastry','מוס שוקולד שמגישים בגביע כמו גלידה (מ״10 קינוחים״). ליד רחוב מונטורגיי.','€'],
+ ['yanncouvreur','Yann Couvreur · השועל','Yann Couvreur, 23bis Rue des Rosiers, 75004 Paris',48.85752,2.35874,'pastry','עוגיית ״השועל״ משוקולד ואגוזים (מ״10 קינוחים״). ברחוב רוזייה. יש סניף גם בקומת הגורמה של לאפייט.','€€'],
+ ['abra','ABRA · קינוח לימון','ABRA Pâtisserie, 1 Rue des Mauvais Garçons, 75004 Paris',48.85683,2.35498,'pastry','הקינוח שנראה כמו לימון (מ״10 קינוחים״). בגוגל 4.5. סגור בשני ובשלישי, ולכן מתאים רק לראשון.','€€'],
+ ['damyel','Damyel · שוקולד ומקרונים (כשר)','Damyel, 46 Rue des Rosiers, 75004 Paris',48.85767,2.35866,'kosher','שוקולד ומקרונים כשרים ״ברמה הכי גבוהה״, מהרשימה של @shiri.mark. ברחוב רוזייה. לבדוק תעודה במקום.','€€'],
+ ['korcarz','Korcarz · מאפייה כשרה','Korcarz, 29 Rue des Rosiers, 75004 Paris',48.85772,2.35820,'kosher','מאפייה חלבית ותיקה ברחוב רוזייה (@shiri.mark). פתוח ראשון עד חמישי 9:00–20:00, ובשישי עד 15:00.','€'],
+ ['kavod','Kavod · כשר בשרי וחלבי','Kavod, 26 Rue Jean Mermoz, 75008 Paris',48.87132,2.31199,'kosher','מסעדה כשרה ליד השאנז־אליזה (@shiri.mark). בגוגל 4.4. חובה להזמין. בראשון רק ערב, מ־19:30. סגור בשישי ובשבת.','€€€'],
+ ['marceau','Marceau Café (כשר)','Marceau Café, 66 Rue de Vaugirard, 75006 Paris',48.84837,2.33129,'kosher','בית קפה כשר ליד גני לוקסמבורג (@shiri.mark), 15 דק׳ הליכה מהמלון. בגוגל 4.2.','€€'],
+ ['xxv','Le XXV (כשר חלבי)','Le XXV, 25 Avenue Paul Doumer, 75016 Paris',48.86100,2.28384,'kosher','בית קפה חלבי כשר, 5 דק׳ מטרוקדרו (@shiri.mark). חלופה כשרה לארוחת הבוקר של שלישי במקום Carette. בגוגל 4.4.','€€'],
+ ['reserve','The Reserve (כשר)','The RESERVE, 31 Avenue Raymond Poincaré, 75016 Paris',48.86550,2.28622,'kosher','פטיסרי כשר ליד טרוקדרו (@shiri.mark). ראשון עד חמישי 8:00–19:00.','€€'],
+ ['rosetta','Rosetta (כשר חלבי)','Rosetta, 3 Rue Geoffroy-Marie, 75009 Paris',48.87336,2.34337,'kosher','איטלקית חלבית (@shiri.mark), ליד Grands Boulevards. לא ראיתי תעודה, אז לוודא כשרות לפני.','€€'],
+ ['unagi','Unagi (כשר אסייתי)','Unagi Paris, 118 Rue de Longchamp, 75016 Paris',48.86680,2.27974,'kosher','אסייתי כשר ברובע 16 (@shiri.mark). בגוגל 4.4. בשישי רק צהריים, ובשבת רק ערב.','€€€'],
+ ['stella','La Stella (כשר חלבי)','La Stella, 158 Avenue Daumesnil, 75012 Paris',48.84006,2.39289,'kosher','איטלקית חלבית ברובע 12 (@shiri.mark). רחוק מהמסלול. סגור בשישי.','€€'],
+ ['bazar','Le Bazar (כשר, לבלואה)','Le Bazar, 25 Avenue de l\'Europe, 92300 Levallois-Perret',48.89755,2.28267,'kosher','בשרי ודגים ברמה גבוהה (@shiri.mark). הוא בלבלואה, מחוץ לפריז: בערך 25 דק׳ במונית מהשאנז. חובה להזמין.','€€€'],
+ ['bozen','Bozen (כשר אסייתי)','Bozen Paris 19ème, 59 Rue Petit, 75019 Paris',48.88573,2.38654,'kosher','סושי ואסייתי כשר, ״מעולה ויפה״ (@shiri.mark). ברובע 19, רחוק מהמסלול.','€€'],
+ ['laniche','La Niche · בר לרקוד (מונמארטר)','La Niche de Caulaincourt, 48 Rue Caulaincourt, 75018 Paris',48.88901,2.33477,'club','מהרייל ״ברים שאפשר לרקוד בהם עד 2 בלילה״. בגוגל 4.8. שלישי עד שבת, ובשישי ובשבת עד 02:00.','ערב'],
+ ['nimoi','Le Ni Moi Ni Toi · בר לרקוד','Le Ni Moi Ni Toi, 15 Boulevard de Ménilmontant, 75011 Paris',48.85937,2.38878,'club','מהרייל ״ברים לרקוד״. בגוגל 4.9. השעות לא אומתו.','ערב'],
+ ['morezienne','La Morézienne · בר לרקוד','La Morézienne, 13 Rue Marguerite Moret, 75011 Paris',48.86708,2.37939,'club','מהרייל ״ברים לרקוד״. שלישי עד שבת, ובשישי ובשבת עד 05:00.','ערב'],
+ ['cafecheri','Café Chéri(e) · בר לרקוד','Café Chéri, 44 Boulevard de la Villette, 75019 Paris',48.87413,2.37530,'club','מהרייל ״ברים לרקוד״, בבלוויל. פתוח גם בשני, מ־17:00 עד 02:00. אחרי חצות לחזור במונית.','ערב'],
+ ['universite','Rue de l\'Université · אייפל בין הבניינים','Rue de l\'Université, 75007 Paris',48.86097,2.30111,'photo','רחוב צילומי עם האייפל, מ־2 פוסטים: ‏@mia.in.france ו־15 הספוטים של @travellingcloset. 3 דק׳ מ־Monttessuy. מצלמים מוקדם.','חינם'],
+ ['debilly','Passerelle Debilly · שקיעה','Passerelle Debilly, Paris',48.86256,2.29693,'photo','גשר הולכי רגל מול האייפל. מופיע ברשימת ה״שקיעה״ של @traveliri וברשימת 15 הספוטים.','חינם'],
+ ['cafehomme','Café de l\'Homme · אייפל מהמרפסת','Café de l\'Homme, 17 Place du Trocadéro, 75016 Paris',48.86221,2.28763,'bar','מסעדה ובר בטרוקדרו עם המרפסת הכי מצולמת מול האייפל (מרשימת 15 הספוטים). יקר, וכדאי לבוא למשקה בערב, כשהמגדל מנצנץ.','€€€'],
+ ['carnavalet','מוזיאון קרנבלה · חינם','Musée Carnavalet, 23 Rue de Sévigné, 75003 Paris',48.85732,2.36247,'museum','מוזיאון ההיסטוריה של פריז, בחינם, במארה. מהרשימה ״15 דברים חינמיים״. אופציה מצוינת ליום גשום.','חינם · סגור בשני'],
+ ['panoramas','Passage des Panoramas','Passage des Panoramas, 75002 Paris',48.87095,2.34166,'photo','המעבר המקורה הוותיק בפריז, עם חנויות בולים ומסעדות קטנות. מ״15 דברים חינמיים״. מושלם לגשם.','חינם'],
+ ['vendome','כיכר ונדום · קישוטי חג','Place Vendôme, 75001 Paris',48.86746,2.32943,'xmas','עצי חג המולד המוארים בכיכר. מופיעה בשלושה פוסטים (מסלול האורות, @zozomccormack ו־@mia.in.france). 7 דק׳ מהטווילרי.','חינם'],
+ ['handom','Hando Marais · הנד־רולים','Hando Parisian Handroll Marais, 14 Rue de Bretagne, 75003 Paris',48.86278,2.36297,'food','הסניף במארה, פינת Rue Charlot. בגוגל 4.8 (732 ביקורות), ו־@shirazoooo כתבה ״המלצה חובה, באמת מדהים״. שבים מול הבר. רול 6–15 €.','רול 6–15 € · 14 Rue de Bretagne'],
+ ['monttessuy','Rue de Monttessuy · אייפל בסוף הרחוב','Rue de Monttessuy, 75007 Paris',48.85953,2.29917,'photo','רחוב פריזאי קלאסי שבסופו מגדל אייפל ממלא את הפריים. מומלץ ב־@traveliri. הכי טוב מוקדם בבוקר, כשאין מכוניות באמצע. עומדים במרכז הרחוב ומצלמים לכיוון המגדל. 4 דק׳ הליכה מהאייפל.','חינם · כל השעות'],
+ ['carrousel','כניסת Carrousel ללובר · בלי התור הגדול','Carrousel du Louvre, 99 Rue de Rivoli, 75001 Paris',48.86273,2.33484,'museum','טיפ מהסטורי: עם כרטיס רגיל שנקנה באינטרנט נכנסים מ־99 Rue de Rivoli, דרך הקניון, ויורדים במדרגות הנעות. כך עוקפים את התור הענק שבפירמידה. בבידוק עדיין יש תור, אבל קצר בהרבה.','כניסה לבעלי כרטיס · 99 Rue de Rivoli'],
+ ['puffy','Puffy · עוגיות ניו־יורקיות','Puffy Cookies, 65 Rue Condorcet, 75009 Paris',48.88029,2.34128,'pastry','עוגיות עבות ורכות בסגנון ניו־יורק, מ־@shirazoooo (״ראיתי שממש אוהבים את זה גם בטיקטוק״). בגוגל 4.6. 5 דק׳ הליכה מ־Pink Mamma. בדצמבר יש בדרך כלל טעם חגיגי.','~3.5–5 € לעוגייה · 65 Rue Condorcet'],
+ ['songheng','Song Heng · פו ובו בון','Song Heng, 3 Rue Volta, 75003 Paris',48.86473,2.35678,'food','מקום זעיר במארה, רק פו ובו בון, ובגוגל 4.5 מ־1,284 ביקורות. מרשימת ה״סושי ואסייתי״ בסטורי. פתוח רק בצהריים, סגור בראשון. מגיעים עד 13:00, אחרת יש תור.','צהריים בלבד · זול'],
+ ['g21','21G Dumpling · שיאו לונג באו','21G Dumpling, 167 Rue du Faubourg Saint-Antoine, 75011 Paris',48.85056,2.38023,'food','כופתאות טייוואניות במשקל 21 גרם כל אחת, בעיצוב של שוק לילה טייוואני. בגוגל 4.5 מ־2,805 ביקורות. בלי הזמנות, ליד שוק Aligre. מטרו 8 עד Ledru‑Rollin.','בלי הזמנה'],
+ ['mun','MUN · אסייתי על השאנז','Mun, 52 Avenue des Champs-Élysées, 75008 Paris',48.87043,2.30669,'food','אסייתי־פיוז׳ן יוקרתי על השאנז־אליזה, עם אווירת ערב, פתוח עד 02:00. בגוגל 4.0. שווה כשרוצים ערב מושקע אחרי שער הניצחון. כדאי להזמין ולבקש שולחן ליד החלון.','€€€ · עד 02:00'],
+ ['moloko','Moloko · יפני־פיוז׳ן ומסיבה','Moloko, 26 Rue Pierre Fontaine, 75009 Paris',48.88222,2.33376,'club','מסעדה יפנית־פיוז׳ן שהופכת למסיבה עם די־ג׳יי, בפיגאל ממש מול Pink Mamma. יקר: בערך 60–80 € לאדם. בגוגל 3.8. השעות לא אומתו, בדרך כלל רביעי עד ראשון מ־20:00. בפיגאל בלילה לחזור במונית.','€€€ · ערב בלבד'],
+ ['shifu','Shifu · כיסונים','Shifu, 68 Rue des Gravilliers, 75003 Paris',48.86441,2.35491,'food','כיסונים סיניים ביד, במארה. בגוגל 4.4. מהסטורי, וגם ברשימה של נגה, שיש בה עוד שני סניפים. פתוח עד 23:00.','€ · עד 23:00'],
+ ['secondempire','Le Second Empire · איטלקי','Le Second Empire, 62 Rue de la Verrerie, 75004 Paris',48.85847,2.35175,'food','איטלקי במארה, ליד מלון דה ויל. בגוגל 4.2. מרשימת ה״איטלקיות״ בסטורי. פתוח עד מאוחר (עד 02:00).','€€'],
+ ['carbonis','Carboni\'s · איטלקי ובר','Carboni\'s, 45 Rue de Poitou, 75003 Paris',48.86174,2.36131,'food','איטלקי עם בר קוקטיילים, פתוח עד 02:00, 400 מ׳ מ־Hando במארה. בגוגל 3.9. מרשימת ה״איטלקיות״.','€€ · עד 02:00'],
+ ['eataly','Eataly Marais','Eataly, 37 Rue Sainte-Croix de la Bretonnerie, 75004 Paris',48.85873,2.35436,'food','שוק ומסעדות איטלקיות על כמה קומות. בגוגל 4.3 מ־20 אלף ביקורות. טוב לגשם ולמי שרוצה משהו מהיר.','€€'],
+ ['loulou','Loulou · איטלקי בגן הלובר','Loulou, 107 Rue de Rivoli, 75001 Paris',48.86287,2.33354,'food','איטלקי שיקי בתוך מוזיאון הדקורטיב, צמוד ללובר, עם גן מול הטווילרי. בגוגל 4.0. גם בסטורי וגם ברשימה של נגה. מתאים לצהריים אחרי הלובר, וכדאי להזמין.','€€€'],
+ ['cafecharlot','Café Charlot','Café Charlot, 38 Rue de Bretagne, 75003 Paris',48.86303,2.36248,'cafe','בית קפה פריזאי קלאסי במארה, 50 מ׳ מ־Hando Marais. בגוגל 4.2. מושלם לקפה או ליין לפני ארוחת הערב.','€€'],
+ ['procope','Le Procope · הקפה העתיק בפריז','Le Procope, 13 Rue de l\'Ancienne Comédie, 75006 Paris',48.85301,2.33874,'food','פועל מאז 1686, וזה בית הקפה העתיק בפריז. וולטר ובנג׳מין פרנקלין ישבו כאן. בגוגל 4.5 מ־30 אלף ביקורות. 6 דק׳ הליכה מהמלון.','€€'],
+ ['brasseriepres','Brasserie des Prés','Brasserie des Prés, 6 Cour du Commerce Saint-André, 75006 Paris',48.85289,2.33923,'food','ברסרי בסמטה מרוצפת מתקופת המהפכה. בגוגל 4.7 מ־10 אלף ביקורות. 6 דק׳ מהמלון, ולכן ארוחת ערב ״בטוחה״ לערב עייף. להזמין.','€€'],
+ ['kalamata','Kalamata · יווני עם אווירה','Kalamata, 31 Rue La Boétie, 75008 Paris',48.87377,2.31557,'bar','בסטורי ברשימת ״מסעדות עם אווירה״, עם האזהרה שהן יקרות ושהאוכל לא ברמה גבוהה. באים לאווירה ולחוויה. ערבים בלבד, עד 02:00.','€€€ · מ־19:00'],
+ ['coco','CoCo · בתוך האופרה','CoCo, Palais Garnier, 1 Place Jacques Rouché, 75009 Paris',48.87228,2.33268,'bar','מסעדה ובר בתוך בניין אופרה גרנייה. מרשימת ״מסעדות עם אווירה״: באים לחוויה, לא לאוכל. משקה אחרי סיור באופרה זה הכי משתלם.','€€€'],
+ ['verde','Verde · ג׳ורג׳ החמישי','Verde, 24 Avenue George V, 75008 Paris',48.86764,2.30149,'bar','מרשימת ״מסעדות עם אווירה״: יקר, ובאים לאווירה. בגוגל 3.6. ערבים בלבד, סגור בשני.','€€€ · מ־19:00'],
+ ['matignon','Matignon · ברסרי ובר','Matignon, 3 Avenue Matignon, 75008 Paris',48.86972,2.31120,'bar','מרשימת ״מסעדות עם אווירה״, ליד השאנז. פתוח כמעט כל הלילה, עד 05:00. מתאים למשקה אחרי ארוחה באזור.','€€€ · עד 05:00'],
+ ['gigi','Gigi · איטלקי במונטן','Gigi, 15 Avenue Montaigne, 75008 Paris',48.86566,2.30328,'bar','איטלקי־שיק בשדרת מונטן, מרשימת ״מסעדות עם אווירה״. יקר, באים לאווירה. להזמין.','€€€'],
+ ['libertino','Libertino · ביג מאמא','Libertino, 44 Rue de Paradis, 75010 Paris',48.87558,2.35023,'food','מקבוצת Big Mamma (כמו Pink Mamma). בסטורי זה אחד משני האיטלקים הכי מומלצים, וגם ברשימה של נגה. בגוגל 4.8 מ־24 אלף ביקורות. להזמין מראש.','€€'],
+ ['paulbert','Bistrot Paul Bert · סטייק פריט','Bistrot Paul Bert, 18 Rue Paul Bert, 75011 Paris',48.85223,2.38489,'food','הביסטרו הפריזאי ה״אמיתי״, עם סטייק פריט ופאי סופלה. גם בסטורי וגם ברשימה של נגה. סגור בראשון ובשני, ולכן מתאים רק לשבת או לשלישי בערב. חובה להזמין.','€€€ · שלישי עד שבת'],
+ ['antiquaires','Les Antiquaires · קפה פריזאי','Les Antiquaires, 13 Rue du Bac, 75007 Paris',48.85866,2.32881,'cafe','בית קפה פינתי פריזאי טיפוסי, 4 דק׳ מאורסיי. בגוגל 4.6 מ־13 אלף ביקורות. גם בסטורי וגם ברשימה של נגה. פתוח מ־08:00 עד 02:00.','€€'],
+];
+const STORY=[
+ {h:'הקישורים החדשים: חג המולד (4 פוסטים)',ids:['grandpalais','alsace','vendome','galeries','tuileries','champs','ndmarket','carette'],n:'מועדי השווקים והאורות ב־12–16.12 תואמים את המסלול. החדש כאן: החלקה בגרנד פלה, שמתחילה בדיוק ב־12.12 (אתר תיירות אחד כתב 13.12, לבדוק בהזמנה). גם שוק גאר דה ל׳אסט, עד 18.12, ומשטח ההחלקה על גג לאפייט.'},
+ {h:'״5 מקומות למרק בצל״ (@parisontours)',ids:['piedcochon','brasseriepres','poulbot','vosges'],n:'המקום החמישי הוא La Poule au Pot, שכבר נמצא ברשימה של נגה. Au Pied de Cochon ו־Brasserie des Prés כבר היו אצלנו.'},
+ {h:'״10 קינוחים״ (נדב בורנשטיין)',ids:['pedone','bachir','chapon','janou','yanncouvreur','abra','grolet','herme','carette'],n:'גם French Bastards ברשימה, והוא ברשימה של נגה. על הטוסט והפתי בר של הריץ הוא כתב שהם ״ממש חסרי טעם״, ולכן לא הכנסתי אותם.'},
+ {h:'כשר (@shiri.mark)',ids:['damyel','korcarz','murciano','asfal','kavod','marceau','xxv','reserve','rosetta','unagi','stella','bazar','bozen'],n:'4 מקומות לא הצלחתי לאתר בוודאות בגוגל, ולכן לא שמתי אותם על המפה: Line Caffe, ‏By Ella, ‏Sodai ו־Le Capitain (הסירה מתחת לאייפל). אם תמצא כתובת, אוסיף. כשרות תמיד לוודא בתעודה במקום.'},
+ {h:'@traveliri: ״16 פעמים בפריז״',ids:['merveilleux','paulbert','galeries','takuto','pontneuf','debilly','handom','pralus','orsay','crusbourgogne','gaillon'],n:'עוד מהפוסט: Jimmy Fairly (משקפיים), ושוק וינטג׳ בשבת ובראשון שהמיקום שלו מתפרסם כל שבוע ב־@kissa.vintage.paris. את ״המפה המלאה״ שלה ושל @hadarandart שולחים רק בהודעה פרטית, אז אין לי גישה אליהן.'},
+ {h:'ספוטים לאייפל + ״15 חינם״ + ״ברים לרקוד״',ids:['universite','debilly','cafehomme','troca','birhakeim','carnavalet','panoramas','laniche','nimoi','morezienne','cafecheri'],n:'מתוך 15 ספוטי האייפל, Camoëns, ‏New York, ‏Bir‑Hakeim וטרוקדרו כבר היו אצלנו. מ״15 חינם״: נוטרדאם, סקרה־קר, הגג של לאפייט ופאלה רויאל כבר במסלול. Petit Palais ברשימה של נגה, ונמצא 3 דק׳ מהגרנד פלה.'},
+ {h:'הסטורי ״מסעדות מומלצות לארוחת בוקר וערב״',ids:['loulou','secondempire','carbonis','eataly','libertino','pinkmamma','songheng','g21','shifu','mun','moloko','cafecharlot','janou','antiquaires','procope','brasseriepres','paulbert','carette','chartier'],n:'כל המקומות מהרשימה עם כתובת, שעות ודירוג מגוגל. Bouillon הוא Chartier, ו־Carette כבר במסלול.'},
+ {h:'״מסעדות עם אווירה״: יקר, באים לחוויה',ids:['kalamata','coco','verde','matignon','gigi'],n:'כתוב בסטורי במפורש: לא באים בשביל האוכל. אם הולכים, עדיף רק למשקה.'},
+ {h:'@shirazoooo: Hando Marais ו־Puffy',ids:['handom','puffy'],n:'Hando Marais החליף ביום שלישי את הסניף ברחוב Sèvres. Puffy נכנס לשני, אחרי Pink Mamma.'},
+ {h:'@traveliri: הרחוב עם האייפל',ids:['monttessuy'],n:'נכנס ליום שלישי, בין האייפל לרחוב קלר.'},
+ {h:'הלובר: כניסה מהירה וסיורים חינם',ids:['carrousel','louvre'],n:'באתר louvre.fr יש סיורים עצמיים בחינם, ״פרקורס״: ״יצירות המופת״ (שעה וחצי), ״הלובר של ביונסה וג׳יי־זי״ (היצירות מהקליפ), ו״צופן דה וינצ׳י״. פותחים בטלפון ומקשיבים תוך כדי הליכה.'}
+];
+const DR={d_troca:350,d_sacre:160,d_nord:260,d_chatelet:260,d_stalingrad:420,d_pigalle:300,d_champs:420,d_nd:150,d_stmichel:120,d_louvre:220,d_opera:220,d_champdemars:320};
+const NOGA=[["The Coffee", 48.85776, 2.36746, "cafe"], ["Krispy Kreme - CC Forum des Halles", 48.86245, 2.34661, "bake"], ["Slice Pizza Club", 48.87517, 2.32115, "eat"], ["Relais de l'Entrecôte", 48.85462, 2.33281, "eat"], ["Seamer Coffee Shop", 48.87717, 2.33708, "cafe"], ["Vintage shop de Chloé", 48.85519, 2.37543, "shop"], ["Room Service Jewelry", 48.86599, 2.34387, "shop"], ["American Retro Studio", 48.87385, 2.35081, "shop"], ["The Archivist Store", 48.87041, 2.35941, "shop"], ["Fourche Noire – Vintage Store & Archive Fashion", 48.86364, 2.36488, "shop"], ["Vintage System", 48.85923, 2.35977, "shop"], ["Anciennement Modern", 48.9013, 2.34101, "shop"], ["Numéro Deux", 48.8867, 2.33434, "shop"], ["Friperie Paris - Guerrisol", 48.85907, 2.34889, "shop"], ["Re.love Vintage Paris", 48.87526, 2.35074, "shop"], ["Free People", 48.85119, 2.3363, "shop"], ["Amarsi Paris - Vintage Designer Archive", 48.86757, 2.34687, "shop"], ["Au Gré du Vent", 48.8518, 2.33798, "shop"], ["Merguiller Paris", 48.88006, 2.34611, "shop"], ["YALLÄ Paris 18 - Curated Vintage", 48.89039, 2.34715, "shop"], ["Raymonde Paris", 48.89382, 2.34222, "shop"], ["Système Solère / SENTIER", 48.866, 2.34445, "shop"], ["Val M Vintage", 48.87977, 2.34496, "shop"], ["Vintage Dealer", 48.88329, 2.32065, "shop"], ["PRE-LOVED by CrushON - Vintage Shop", 48.86277, 2.3348, "shop"], ["goodJo luxury vintage", 48.86583, 2.33221, "shop"], ["Kilo Shop Paris Grands Boulevards", 48.87182, 2.34216, "shop"], ["goodJo luxury vintage", 48.85169, 2.33935, "shop"], ["RoseMarket Vintage", 48.87848, 2.34108, "shop"], ["The Manchego - Vintage Shop", 48.85769, 2.32904, "shop"], ["love&dress - vintage shop", 48.88017, 2.34298, "shop"], ["Oh My Cream !", 48.8838, 2.33986, "beauty"], ["Dojaggi K-Cosmetics", 48.86151, 2.36294, "beauty"], ["MiiN Korean Cosmetics · Saint Germain", 48.85249, 2.33263, "beauty"], ["Seven Young - Skincare Shop", 48.86556, 2.35712, "beauty"], ["Moida K-Beauty", 48.86008, 2.34395, "beauty"], ["KOREAN BEAUTY", 48.84292, 2.3495, "beauty"], ["La Bulle & Co K-beauty Shop", 48.86719, 2.35925, "beauty"], ["Korean Cosmetics KC-Montparnasse", 48.83454, 2.32664, "beauty"], ["MAAS K-Beauty Korean Cosmetics", 48.89411, 2.33396, "beauty"], ["Korean Cosmetics KC-Odéon", 48.85171, 2.3373, "beauty"], ["Korean Cosmetics KC-Montorgueil", 48.8657, 2.34509, "beauty"], ["MiiN Korean Cosmetics", 48.88399, 2.33933, "beauty"], ["Feel My Skin Korean Skincare", 48.88016, 2.32907, "beauty"], ["MIRO PARIS - Asian Beauty Shop", 48.86326, 2.35509, "beauty"], ["MIRO PARIS - Asian Beauty Shop", 48.8739, 2.34271, "beauty"], ["Korean Cosmetics Paris - K-Beauty", 48.85722, 2.35635, "beauty"], ["Ober Mamma", 48.86447, 2.37014, "eat"], ["PEZZOPANE", 48.86045, 2.3561, "eat"], ["Brut", 48.86467, 2.35917, "eat"], ["EREM", 48.86444, 2.36488, "eat"], ["Bobby", 48.86638, 2.36165, "eat"], ["NUOVO", 48.86436, 2.36485, "eat"], ["Air Vintage Paris", 48.85453, 2.36354, "shop"], ["Bimbo Vintage Club", 48.86382, 2.36357, "shop"], ["Skat Vintage", 48.85367, 2.36179, "shop"], ["THE ROOM - Vintage Shop", 48.85682, 2.35872, "shop"], ["THE ROOM - Vintage Shop", 48.85952, 2.36443, "shop"], ["Boulangerie Alexine", 48.88604, 2.33465, "bake"], ["Boulangerie Alexine", 48.89462, 2.32782, "bake"], ["Sain Boulangerie", 48.86372, 2.35681, "bake"], ["Matcha Social Club", 48.86686, 2.33629, "cafe"], ["The Coffee", 48.86597, 2.33997, "cafe"], ["The Coffee", 48.86405, 2.35609, "cafe"], ["Maison Matcha Paris (Marais)", 48.8611, 2.35599, "cafe"], ["Benchy", 48.84922, 2.32567, "cafe"], ["FAUNA", 48.86299, 2.36877, "cafe"], ["Atti Café", 48.86844, 2.34693, "cafe"], ["Creamy Daily", 48.86714, 2.33585, "cafe"], ["Kiji", 48.86828, 2.3339, "cafe"], ["Merci", 48.86072, 2.36683, "shop"], ["BUDDY BUDDY – Nut Butter Coffee Bar", 48.87164, 2.3634, "cafe"], ["Café Nuances", 48.85893, 2.35829, "cafe"], ["Café Nuances", 48.85197, 2.33023, "cafe"], ["Café Nuances", 48.86793, 2.33136, "cafe"], ["Café Nuances", 48.86647, 2.3024, "cafe"], ["GRAVE", 48.864, 2.35637, "cafe"], ["Café Berry", 48.86327, 2.35676, "cafe"], ["Junk Montmartre", 48.8677, 2.34403, "cafe"], ["Cortado", 48.86246, 2.36195, "cafe"], ["Rue de Turenne", 48.85946, 2.36454, "sight"], ["Le Loir dans La Théière", 48.85623, 2.36108, "cafe"], ["Pâtisserie Michalak Saint Germain", 48.85146, 2.33222, "bake"], ["Boulangerie Poilâne", 48.85129, 2.329, "bake"], ["Poilâne", 48.85166, 2.292, "bake"], ["Poilâne", 48.86242, 2.3642, "bake"], ["Au P’tit Grec", 48.84768, 2.34247, "eat"], ["Au P'tit Grec", 48.8428, 2.3496, "eat"], ["Tranché", 48.88098, 2.34654, "bake"], ["Tranché Batignolles", 48.88487, 2.32479, "bake"], ["MIYABI MATCHA", 48.87549, 2.32306, "cafe"], ["Pierre Hermé", 48.85149, 2.33276, "bake"], ["Canal Saint-Martin", 48.86894, 2.36713, "sight"], ["Petit Palais", 48.86605, 2.31459, "sight"], ["Grand Palais", 48.86611, 2.31245, "sight"], ["Perfume Museum", 48.87149, 2.33027, "sight"], ["Hôtel des Grands Voyageurs", 48.84711, 2.32576, "sight"], ["Loulou", 48.86287, 2.33354, "eat"], ["Approach", 48.86931, 2.33357, "cafe"], ["Volta restaurant", 48.87502, 2.33964, "eat"], ["Galeries Lafayette Haussmann", 48.87362, 2.33211, "sight"], ["SHIFU", 48.86265, 2.37131, "eat"], ["SHIFU", 48.83141, 2.3294, "eat"], ["SHIFU", 48.86441, 2.35491, "eat"], ["Opulence Luxury & Vintage", 48.86795, 2.34401, "shop"], ["HIPPY MARKET RAMBUTEAU", 48.86185, 2.35043, "shop"], ["Système Solère / RÉPUBLIQUE", 48.87053, 2.35978, "shop"], ["RETRO", 48.86409, 2.35065, "shop"], ["F-Vintage", 48.8675, 2.35178, "shop"], ["The Parisian Vintage", 48.86035, 2.36534, "shop"], ["Super vintage", 48.87315, 2.35303, "shop"], ["FREE'P'STAR", 48.85798, 2.35267, "shop"], ["Tragic Vintage Store", 48.86286, 2.354, "shop"], ["Flash Vintage", 48.88363, 2.34004, "shop"], ["Brandy Melville", 48.85784, 2.27929, "shop"], ["Subdued", 48.85751, 2.27961, "shop"], ["Subdued", 48.85686, 2.36019, "shop"], ["Subdued", 48.86057, 2.34153, "shop"], ["Subdued", 48.84943, 2.32945, "shop"], ["Rue Montorgueil", 48.86478, 2.3468, "sight"], ["Maxim's de Paris", 48.86744, 2.32233, "eat"], ["Bambini Paris", 48.86459, 2.29667, "eat"], ["Serpent à Plume", 48.85617, 2.36665, "eat"], ["R. des Martyrs", 48.88074, 2.34025, "sight"], ["Chez Janou", 48.85672, 2.3672, "eat"], ["The French Bastards", 48.86481, 2.37286, "eat"], ["Chez Julien", 48.85474, 2.35514, "eat"], ["RORI", 48.86783, 2.37807, "eat"], ["CULT Coffee and Brunch", 48.87399, 2.33611, "cafe"], ["Dinand par Ferdi", 48.86706, 2.30251, "eat"], ["Takumi Pâtisserie - Opéra", 48.86629, 2.3338, "bake"], ["Boulangerie-Pâtisserie Terroirs d'Avenir", 48.86781, 2.34819, "bake"], ["Caractère de Cochon", 48.86267, 2.36246, "eat"], ["Av. de Camoens", 48.85973, 2.28606, "sight"], ["Av. de New York", 48.8625, 2.29395, "sight"], ["Puffy", 48.88029, 2.34128, "bake"], ["Kozy", 48.8524, 2.34628, "cafe"], ["Marché des Enfants Rouges", 48.86275, 2.362, "sight"], ["Pl. de la Bourse", 48.86967, 2.3413, "sight"], ["ramen restaurant paris", 48.85463, 2.3381, "eat"], ["Boulangerie BO&MIE Louvre-Rivoli", 48.86071, 2.34099, "bake"], ["Boulangerie BO&MIE - Saint Michel", 48.85243, 2.34391, "bake"], ["Boulangerie LIBERTÉ", 48.85344, 2.34129, "bake"], ["La Maison d'Isabelle", 48.84984, 2.34828, "eat"], ["Angelina", 48.8652, 2.32843, "bake"], ["Salon du Vintage", 48.85931, 2.3647, "shop"], ["L'Eclair De Genie", 48.87315, 2.33041, "bake"], ["La Poule au Pot", 48.8618, 2.3433, "eat"], ["Crêperie des Arts", 48.85327, 2.34233, "bake"], ["Mamiche", 48.88009, 2.34354, "bake"], ["Libertino", 48.87558, 2.35023, "eat"], ["La Bourse et La Vie", 48.8676, 2.33948, "eat"], ["La Crème de Paris Notre-Dame", 48.85305, 2.34654, "bake"], ["Brasserie Martin", 48.86266, 2.37868, "eat"], ["Le Molière", 48.85389, 2.33737, "eat"], ["Bistrot Paul Bert", 48.85223, 2.38489, "eat"], ["Chez l'Ami Louis", 48.86704, 2.35812, "eat"], ["Wall of Love", 48.88486, 2.33856, "sight"], ["Montmartre", 48.88671, 2.33889, "sight"], ["La Renommée", 48.86127, 2.34318, "eat"], ["Pépite boulangerie", 48.85322, 2.38825, "bake"], ["Cedric Grolet Café", 48.86773, 2.33305, "bake"], ["Cédric Grolet", 48.86797, 2.33324, "bake"], ["La Baguette du Relais", 48.85757, 2.35449, "bake"], ["Madonna", 48.87504, 2.34128, "eat"], ["Grévin Museum", 48.87182, 2.3422, "sight"], ["Du Pain et des Idées", 48.87125, 2.36289, "eat"], ["Carette", 48.85633, 2.36557, "bake"], ["Place des Vosges", 48.85561, 2.36553, "sight"], ["Pl. du Trocadéro", 48.8627, 2.2875, "sight"], ["TAO Asian Fusion", 48.85835, 2.34755, "eat"], ["Musée Rodin", 48.85531, 2.31584, "sight"], ["Tuileries Garden", 48.86349, 2.32749, "sight"], ["Musée de l'Orangerie", 48.86379, 2.32267, "sight"], ["Bella Piazza", 48.86282, 2.34832, "eat"], ["Musée d'Orsay", 48.85996, 2.32656, "sight"], ["Intimissimi", 48.85787, 2.3507, "shop"], ["Urban Outfitters", 48.8719, 2.30232, "shop"], ["Urban Outfitters", 48.8607, 2.34206, "shop"], ["Sephora", 48.87123, 2.30527, "beauty"], ["Sephora", 48.85981, 2.34343, "beauty"], ["Brandy Melville", 48.85109, 2.33093, "shop"], ["Palais Garnier", 48.87197, 2.3316, "sight"], ["Les Antiquaires", 48.85866, 2.32881, "shop"], ["Ladurée", 48.87084, 2.30319, "bake"], ["Pink Mamma", 48.88194, 2.33447, "eat"], ["L'Entrecôte de Paris", 48.86962, 2.30646, "eat"], ["Hôtel Royal Saint-Michel", 48.85285, 2.34417, "sight"]];
+const NSUB={shop:'וינטג׳ ואופנה',beauty:'קוסמטיקה קוריאנית',bake:'מאפים וקינוחים',cafe:'קפה ומאצ׳ה',sight:'אתרים ורחובות',eat:'מסעדות'};
+const NOGA_DUP=new Set();
+NOGA.forEach(([n,la,ln,sb],i)=>{const near=PL.find(r=>r[5]!=='danger'&&r[0]!=='carrousel'&&Math.hypot((r[3]-la)*111000,(r[4]-ln)*73000)<70);if(near){NOGA_DUP.add(near[0]);return}
+ PL.push(['ng'+i,n,la+','+ln,la,ln,'noga','מהרשימה של נגה בגוגל מפות · '+NSUB[sb],'',sb])});
+const P={};PL.forEach(r=>{P[r[0]]={id:r[0],n:r[1],q:r[2],lat:r[3],lng:r[4],c:r[5],t:r[6]+(NOGA_DUP.has(r[0])?' · ★ גם ברשימה של נגה':''),h:r[7],sb:r[8]}});
+const gm=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.q);
+/* ---------- proximity alerts (while the app is open) ---------- */
+const ALR={on:false,wake:null,inZone:new Set(),last:{},lastAny:0,ac:null};
+try{ALR.on=localStorage.getItem('ff_alerts')==='1';ALR.last=JSON.parse(localStorage.getItem('ff_alast')||'{}')}catch(e){}
+const canNotify=()=>('Notification' in window)&&Notification.permission==='granted';
+function beep(danger){try{if(!ALR.ac)return;const ac=ALR.ac;const seq=danger?[880,660,880]:[660,990];seq.forEach((fq,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=fq;o.connect(g);g.connect(ac.destination);const t=ac.currentTime+i*0.22;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.35,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+0.2);o.start(t);o.stop(t+0.21)})}catch(e){}}
+function atoast(title,body,danger,id){let w=document.getElementById('toasts');if(!w){w=document.createElement('div');w.id='toasts';document.body.appendChild(w)}
+ const d=document.createElement('div');d.className='atoast'+(danger?' tdz':'');d.innerHTML=`<b>${esc(title)}</b><p>${esc(body)}</p>${id&&P[id]&&!danger?`<div class="tact"><a href="${navUrl(P[id])}" target="_blank" rel="noopener">נווט ↗</a>${vBtn(id,'lbtn sm')}</div>`:''}<button type="button" class="tx" aria-label="סגירה">✕</button>`;
+ d.querySelector('.tx').onclick=()=>d.remove();w.prepend(d);setTimeout(()=>d.remove(),danger?30000:15000)}
+async function alertNow(key,title,body,danger,id){const now=Date.now();const cool=danger?30*60000:2*3600000;if(ALR.last[key]&&now-ALR.last[key]<cool)return;if(!danger&&now-ALR.lastAny<4*60000)return;
+ ALR.last[key]=now;if(!danger)ALR.lastAny=now;try{localStorage.setItem('ff_alast',JSON.stringify(ALR.last))}catch(e){}
+ atoast(title,body,danger,id);beep(danger);try{navigator.vibrate&&navigator.vibrate(danger?[300,120,300,120,300]:[180,80,180])}catch(e){}
+ if(canNotify()){try{const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();const o={body,tag:key,icon:'icon-192.png',badge:'icon-192.png',renotify:true,data:{id}};if(reg&&reg.showNotification)await reg.showNotification(title,o);else new Notification(title,o)}catch(e){}}}
+function checkAlerts(){if(!ALR.on||!ME.on)return;const n=parisNow();
+ // dangerous zones: alert on entering
+ PL.filter(r=>r[5]==='danger').forEach(r=>{const p=P[r[0]];const inside=hav(ME.lat,ME.lng,p.lat,p.lng)<(DR[p.id]||200);
+  if(inside&&!ALR.inZone.has(p.id)){ALR.inZone.add(p.id);alertNow('dz_'+p.id,'⚠ נכנסתם לאזור מסוכן: '+p.n,p.t,true)}
+  if(!inside&&hav(ME.lat,ME.lng,p.lat,p.lng)>(DR[p.id]||200)+60)ALR.inZone.delete(p.id)});
+ // today's plan first, then open favourites nearby
+ const day=DAYS.find(x=>x.iso===n.iso);const todays=new Set(day?day.stops.map(x=>x[1]):[]);
+ const near=PL.map(r=>P[r[0]]).filter(p=>p.c!=='danger'&&p.id!=='hotel'&&!isV(p.id)).map(p=>({p,d:hav(ME.lat,ME.lng,p.lat,p.lng)})).filter(c=>c.d<(todays.has(c.p.id)?150:90)).sort((a,b)=>(todays.has(b.p.id)-todays.has(a.p.id))||a.d-b.d);
+ for(const c of near){const st=stat(c.p.id,n.d,n.m);if(st&&!st.open&&!todays.has(c.p.id))continue;
+  const when=st?(st.open?(st.until?'פתוח עד '+st.until:'פתוח עכשיו'):'סגור עכשיו'+(st.next?', נפתח '+(st.nd?st.nd+' ':'')+'ב־'+st.next:'')):'';
+  alertNow('pl_'+c.p.id,(todays.has(c.p.id)?'📍 תחנה מהלו״ז ממש לידכם: ':'💡 לידכם: ')+c.p.n,(fmtD(c.d)+(when?' · '+when:'')+' · '+c.p.t).slice(0,220),false,c.p.id);break}}
+async function toggleAlerts(){if(ALR.on){ALR.on=false;try{localStorage.setItem('ff_alerts','0')}catch(e){};renderLive();return}
+ try{ALR.ac=ALR.ac||new (window.AudioContext||window.webkitAudioContext)();ALR.ac.resume&&ALR.ac.resume()}catch(e){}
+ if('Notification' in window&&Notification.permission==='default'){try{await Notification.requestPermission()}catch(e){}}
+ ALR.on=true;try{localStorage.setItem('ff_alerts','1')}catch(e){}
+ if(!ME.on)startGPS();renderLive();atoast('🔔 התראות קרבה פעילות',canNotify()?'תקבלו התראה כשנכנסים לאזור מסוכן, או כשעוברים ליד תחנה מהלו״ז או מקום פתוח מהרשימות. עובד כל עוד האפליקציה פתוחה.':'ההתראות יופיעו כאן בתוך האפליקציה, עם צליל. להתראות מערכת באייפון צריך לפתוח מהאייקון שבמסך הבית ולאשר ״התראות״.',false);checkAlerts()}
+async function toggleWake(){try{if(ALR.wake){await ALR.wake.release();ALR.wake=null}else if('wakeLock' in navigator){ALR.wake=await navigator.wakeLock.request('screen');ALR.wake.addEventListener('release',()=>{if(ALR.wantWake)return;ALR.wake=null;renderLive()})}ALR.wantWake=!!ALR.wake}catch(e){atoast('המסך הדלוק לא נתמך כאן','באייפון זה עובד מגרסה 18.4 ומעלה, באפליקציה שבמסך הבית.',false)}renderLive()}
+document.addEventListener('visibilitychange',async()=>{if(document.visibilityState==='visible'){if(ALR.wantWake&&'wakeLock' in navigator){try{ALR.wake=await navigator.wakeLock.request('screen')}catch(e){}}if(ME.on)checkAlerts();renderLive()}});
+/* ---------- visited (✓) + geo helpers ---------- */
+let VIS=new Set();try{VIS=new Set(JSON.parse(localStorage.getItem('ff_visited')||'[]'))}catch(e){}
+const isV=id=>VIS.has(id);
+function toggleV(id){if(VIS.has(id))VIS.delete(id);else VIS.add(id);try{localStorage.setItem('ff_visited',JSON.stringify([...VIS]))}catch(e){}
+ if(!document.getElementById('itinerary').hidden)showDay(curDayTab);renderLists();renderBonus();if(window.mapRefresh)window.mapRefresh();renderLive();say(isV(id)?'סומן ✓ הייתם ב־'+P[id].n+'. הוא לא יומלץ יותר':'הסימון הוסר')}
+const vBtn=(id,cls)=>`<button type="button" class="${cls||'vbtn'}${isV(id)?' on':''}" data-v="${id}">${isV(id)?'✓ הייתם כאן':'סמנו ✓ הייתי'}</button>`;
+const ME={on:false};window.ME=ME;
+const hav=(a,b,c,d)=>{const t=Math.PI/180,x=Math.sin((c-a)*t/2)**2+Math.cos(a*t)*Math.cos(c*t)*Math.sin((d-b)*t/2)**2;return 12742000*Math.asin(Math.sqrt(x))};
+const brg=(a,b,c,d)=>{const t=Math.PI/180,y=Math.sin((d-b)*t)*Math.cos(c*t),x=Math.cos(a*t)*Math.sin(c*t)-Math.sin(a*t)*Math.cos(c*t)*Math.cos((d-b)*t);return (Math.atan2(y,x)/t+360)%360};
+const DIRS=['צפונה','צפון־מזרח','מזרחה','דרום־מזרח','דרומה','דרום־מערב','מערבה','צפון־מערב'];
+const fmtD=m=>m<1000?Math.round(m/10)*10+' מ׳':(m/1000).toFixed(1)+' ק״מ';
+const walkT=m=>Math.max(1,Math.round(m/80))+' דק׳ הליכה';
+const navUrl=p=>'https://www.google.com/maps/dir/?api=1&destination='+p.lat+','+p.lng+'&travelmode=walking';
+const ge=p=>'https://earth.google.com/web/search/'+encodeURIComponent(p.q);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+const DAYS=[
+ {d:'שבת 12.12',iso:'2026-12-12',t:'נחיתה ורובע הלטיני',w:'שבת: מקומות כשרים סגורים עד ~18:00',ra:'אם יורד גשם: Shakespeare and Company והקפה שלה, ואחריהם ג׳אז מוקדם במרתף.',stops:[
+  ['12:00','hotel','נחיתה ב־CDG. RER B ישיר לתחנת Saint‑Michel Notre‑Dame (‏14 € לאדם, כ־40 דק׳), ויוצאים ממש מול המלון. אם יש שביתה או שאתם עייפים, מונית רשמית מהתחנה המסומנת במחיר קבוע של 65 €. לא לעלות עם ״נהגים״ שניגשים אליכם בטרמינל. מפקידים מזוודות, צ׳ק־אין מ־15:00.'],
+  ['14:30','creperie','הקרפ הראשון בפריז: Crêperie des Arts מהאינסטגרם, 3 דק׳ מהמלון. להזמין חמאה־סוכר או קרמל מלוח, ולקחת לטייק־אווי מהחלון (~3–5 €). ממול, 2 דק׳ הליכה: Aux Merveilleux de Fred, עם עוגות מרנג וקצפת (מ־@traveliri).'],
+  ['15:15','shakespeare','שייקספיר אנד קומפני: צילום מול החזית הירוקה, ומשהו חם בקפה הצמוד.'],
+  ['15:45','nd','נוטרדאם, בכניסה חינם, ומיד אחריה שוק חג המולד הקטן בכיכר ויויאני.'],
+  ['16:40','pontneuf','שקיעה מעל הסן מפון נף ומפון דז אר. השקיעה בסביבות 16:55.'],
+  ['18:30','tourdargent','גג החורף של לה טור ד׳ארז׳ן, עם קוקטיילים חמים ווופלים מול נוטרדאם המוארת. פתוח רק חמישי–שבת, אז הערב זה הזמן.'],
+  ['20:00','entrecote','האנטריקוט המפורסם: Le Relais de l\'Entrecôte. אין הזמנות, ויש מנה אחת: סלט אגוזים, אנטריקוט ברוטב הסודי וצ׳יפס, ומגישים פעמיים. מגיעים ב־19:45 כדי לא לעמוד בתור. חלופה למרק בצל, אותו מרחק מהמלון: Brasserie des Prés, שמופיעה גם בפוסט ״5 מקומות למרק בצל״.'],
+  ['21:30','creme','קינוח מהרשימה של נגה: La Crème de Paris, דקה מהמלון. גלידה או שוקו חם מול נוטרדאם המוארת. בגוגל ‎4.8 מתוך 22,000 ביקורות.'],
+  ['22:00','huchette','ג׳אז וסווינג במרתף Caveau de la Huchette, 2 דק׳ מהמלון.']
+ ],dz:[['d_nord','ב־RER B מהשדה הרכבת עוברת ב־Gare du Nord. לא להירדם, לשמור את המזוודות צמוד, ולא לתת לאף אחד ״לעזור״ עם הכרטיס.'],['d_nd','בתור לנוטרדאם ובשוק בכיכר ויויאני יש כייסים ונערות עם עצומות.'],['d_stmichel','חזרה מהג׳אז בלילה: כיכר סן־מישל ליד המלון צפופה, ויש בה כייסים.']],his:'נוטרדאם המשוחזרת וגשרי הסן בשקיעה',her:'הקרפ מהאינסטגרם, שייקספיר אנד קומפני, גג החורף והאנטריקוט'},
+ {d:'ראשון 13.12',iso:'2026-12-13',t:'הלובר, המארה ואורות חג המולד',w:'',ra:'אם יורד גשם: מוזיאון קרנבלה במארה (חינם, ובראשון פתוח), או החלקה בגרנד פלה. אחרת מאריכים בלובר, ובמקום השווקים הולכים לגלרי לאפייט (פתוח בראשון).',stops:[
+  ['08:40','pyramide','הפירמידה בשעה הכחולה, לפני שמגיעים ההמונים. 15 דק׳ הליכה מהמלון לאורך הסן.'],
+  ['09:00','carrousel','לא נכנסים בפירמידה. הולכים 4 דק׳ ל־99 Rue de Rivoli, נכנסים לקניון Carrousel ויורדים במדרגות הנעות. עם כרטיס שנקנה באינטרנט, כך עוקפים את התור הגדול (טיפ מהסטורי).'],
+  ['09:10','louvre','הלובר: מונה ליזה ראשונה, אחר כך ניקה מסמותרקי, ונוס ממילו ודירות נפוליאון. כ־3 שעות. ‏32 € לאדם, חובה להזמין חלון זמן מראש. סגור בשלישי, ולכן היום. חינם בטלפון: הסיור העצמי ״יצירות המופת״ (שעה וחצי) או ״הלובר של ביונסה וג׳יי־זי״ באתר louvre.fr, תחת ״Parcours de visite״.'],
+  ['12:15','palaisroyal','עמודי בורן לצילום זוגי, וקפה בקיטסונה שבגני הארמון.'],
+  ['12:45','grolet','Cédric Grolet Opéra, 5 דק׳ הליכה: הפירות המפוסלים. סגור בשני ובשלישי, ולכן רק היום. יש תור, והטה־טיים אפשר להזמין מראש (13:00, 14:45 או 16:30). 4 דק׳ משם: Pedone, גלידת טירמיסו שמרכיבים מולך. נפתח ב־13:00.'],
+  ['13:30','alain','המארה, מהאינסטגרם: Chez Alain Miam Miam, ״הסנדוויץ׳ הכי טוב בפריז״ (~13.50 €). אחריו סיבוב בשוק Marché des Enfants Rouges הסמוך, שבראשון פתוח עד 17:00. חלופה כשרה: L\'As du Fallafel או Alfi ברחוב Rosiers, 12 דק׳ הליכה. קינוח בדרך: Bachir, גלידה עם פיסטוק (Rue Rambuteau), או ABRA ו־Yann Couvreur ליד רחוב רוזייה. בצד הכשר: Damyel ו־Korcarz באותו רחוב.'],
+  ['15:15','boot','Boot Café, בית הקפה הזעיר והצילומי ביותר במארה.'],
+  ['16:15','tuileries','שוק חג המולד בטווילרי, והגלגל הענק בדיוק בשקיעה. בדרך: שוקו חם ב־Angelina.'],
+  ['18:00','champs','שוק חג המולד בשאנז־אליזה, שחזר אחרי 10 שנים, והליכה בשדרה המוארת. מטרו 1, שימו לב לכייסים.'],
+  ['19:15','arc','שער הניצחון: תצפית מהגג על כוכב השדרות המואר.'],
+  ['20:15','cafebleu','מרק בצל: Café Bleu, באזור שער הניצחון (מטרו 2 מ־Étoile עד Villiers, 4 תחנות). כאן מגישים את מרק הבצל ״בבלון״, מכוסה בכיפת בצק עלים זהובה. פתוח עד חצות. אם אתם עייפים, Café Latéral נמצא ממש מול השער.']
+ ],dz:[['d_louvre','סביב הפירמידה בבוקר: עצומות ו״מצאתי טבעת״. לא לקנות כרטיסים ממוכרים ברחוב. חלופה לערב חגיגי יותר: MUN, אסייתי על השאנז 52 (עד 02:00). למשקה עם אווירה: Kalamata, Gigi או Matignon. יקר, באים לאווירה ולא לאוכל. ⛸ חלופה מיוחדת להיום: Grand Palais des Glaces, החלקה תחת כיפת הזכוכית, ערב 20:00–02:00, ‏39 €, רק עם כרטיס מראש. כשר בערב: Kavod (Rue Jean Mermoz), מ־19:30, בהזמנה.'],['d_chatelet','מטרו 1 עובר בשאטלה, והוא הקו הכי עמוס בכייסים. בחזרה למלון בלילה (מטרו 2 ואז 4, או מונית בערך 20 €), שומרים טלפון וארנק צמוד בתחנת המעבר.'],['d_champs','בשוקי טווילרי ושאנז־אליזה צפוף מאוד בערב. ארנק בכיס פנימי.']],his:'הלובר, ותצפית לילה מגג שער הניצחון',her:'Cédric Grolet, הסנדוויץ׳ של Alain Miam Miam, Boot Café ומרק הבצל ב־Café Bleu'},
+ {d:'שני 14.12',iso:'2026-12-14',t:'מונמארטר, אופרה ותא צילום אנלוגי',w:'אורסיי ו־Cédric Grolet סגורים בשני',ra:'אם יורד גשם: אחרי Pink Mamma ממשיכים לאופרה, לגלרי לאפייט, ואז ל־Madonna.',stops:[
+  ['08:30','dupain','Du Pain et des Idées, ה״אסקרגו״ פיסטוק־שוקולד. פתוח רק בימי חול, ולכן היום. 8 דק׳ משם: שוק חג המולד האלזסי בגאר דה ל׳אסט, בייגלה ויין חם. פתוח מ־09:00 ורק עד 18.12.'],
+  ['09:15','tenbelles','הליכה לאורך תעלת סן־מרטן וקפה ב־Ten Belles.'],
+  ['10:30','sacre','מטרו למונמארטר (קו 12 עד Abbesses, או קו 2 עד Anvers). סקרה־קר והנוף מלמעלה. במדרגות יש נוכלי צמידים.'],
+  ['11:15','abreuvoir','כיכר הציירים, רחוב ל׳אברוואר, הבית הוורוד ו־Le Consulat. הסמטאות הכי צילומיות בעיר. מרק בצל ליד הכיכר: Le Poulbot, ‏4.7 בגוגל, פתוח מ־12:00, חלופה לצהריים במקום Pink Mamma.'],
+  ['12:00','fotostudio','Fotoautomat Studio: 4 פוזות בשחור־לבן בתא אנלוגי אמיתי, בערך 6 €. מזכרת זוגית.'],
+  ['12:30','pinkmamma','Pink Mamma: טרטוריה ב־4 קומות עם גג זכוכית ירוק. בימי חול המטבח סוגר את הצהריים ב־14:15, אז לא לאחר. מנות 7–33 €.'],
+  ['14:20','puffy','קינוח בדרך: Puffy, עוגייה ניו־יורקית עבה וחמה (~4 €), 5 דק׳ הליכה מ־Pink Mamma ברחוב Condorcet. משם 20 דק׳ הליכה לאופרה.'],
+  ['15:00','garnier','אופרה גרנייה: האולם המוזהב וגרם המדרגות הגדול. בתוך הבניין יש את CoCo, מסעדה ובר עם אווירה: משקה שם הוא החוויה, האוכל פחות.'],
+  ['16:15','galeries','גלרי לאפייט: כיפת הוויטראז׳ ועץ חג המולד, ואז מרפסת הגג החינמית בשקיעה. על הגג יש עכשיו משטח החלקה עם נוף לאייפל (24.11–3.1), ובפרנטן הסמוך חלונות הראווה של החג.'],
+  ['17:20','eclair','אקלר מהרשימה של נגה: L\'Éclair de Génie בקומת הגורמה של לאפייט, באותו בניין.'],
+  ['18:30','madonna','Madonna: אוסטריה מילאנזית במרחק 10 דק׳ הליכה. אוסו בוקו (29 €), שניצל מילאנזה לשניים (65–69 €), טירמיסו שמכינים ליד השולחן. פתוח ברצף מ־12:00 עד 23:00, וכדאי להזמין.'],
+  ['21:00','perchoir','ערב: גג Le Perchoir, או קוקטיילים ב־Little Red Door במארה.']
+ ],dz:[['d_stalingrad','תעלת סן־מרטן בסדר, אבל לא ללכת צפונה מעבר ל־Jaurès ולסטלינגרד. רוצים לרקוד? בשני פתוח Café Chéri(e) בבלוויל, עד 02:00.'],['d_sacre','צמידים במדרגות: לא להושיט יד. אפשר לעלות ברכבל עם כרטיס מטרו.'],['d_pigalle','Pink Mamma נמצא בדרום פיגאל. ביום זה בסדר, אבל לא להיכנס לברים ״עם הופעה״.'],['d_opera','בגלרי לאפייט צפוף בעונת החג. טלפון וארנק בכיס פנימי.']],his:'הנוף מסקרה־קר, האופרה והכיפה של לאפייט',her:'Du Pain et des Idées, Pink Mamma ו־Madonna'},
+ {d:'שלישי 15.12',iso:'2026-12-15',t:'אייפל, אורסיי והסן',w:'הלובר סגור בשלישי',ra:'אם יורד גשם: מבטלים את השייט, ומאריכים באורסיי עד הסגירה ב־18:00.',stops:[
+  ['07:50','bomie','קרואסון לדרך מ־BO&MIE, הצמודה למלון, מהרשימה של נגה. פתוח מ־07:30.'],
+  ['08:20','troca','טרוקדרו בזריחה (~08:40). הצילום הקלאסי של האייפל, כמעט בלי אנשים. RER C מ־Saint‑Michel עד Champ de Mars. מרשימת 15 ספוטי האייפל: Avenue de New York ו־Passerelle Debilly ממש מתחת.'],
+  ['09:00','carette','ארוחת בוקר ב־Carette מול האייפל, עם מקרונים לקינוח.'],
+  ['10:00','birhakeim','שדרת קמואנס, ואז גשר ביר־חכים מתחת למטרו העילי.'],
+  ['11:00','eiffel','מגדל אייפל עד הפסגה, 36.70 € לאדם. להזמין רק באתר הרשמי.'],
+  ['12:45','monttessuy','Rue de Monttessuy, 4 דק׳ הליכה מהאייפל: הרחוב שבסופו המגדל ממלא את הפריים (מ־@traveliri). עומדים באמצע הרחוב רק כשאין מכוניות. 3 דק׳ משם יש עוד ספוט: Rue de l\'Université.'],
+  ['13:10','ruecler','צהריים ברחוב קלר: גבינות, מאפים וביסטרו. ברחוב עצמו: Pralus, הבריוש הוורוד עם פרלין (מ־@traveliri).'],
+  ['14:30','orsay','מוזיאון אורסיי: מונה, ואן גוך ורנואר, ותמונת השעון הענק. ‏16 € באונליין. אחרי המוזיאון: שוקו חם ב־Les Antiquaires, 4 דק׳ הליכה (מהסטורי ומהרשימה של נגה).'],
+  ['16:40','pontalex','גשר אלכסנדר השלישי בשקיעה.'],
+  ['17:15','pontneuf','שייט ערב על הסן, יציאה מפון נף (כשעה). ב־18:00 האייפל מנצנץ, ורואים את זה מהסירה.'],
+  ['19:30','handom','Hando Marais, 14 Rue de Bretagne: הסניף שקיבל ״המלצה חובה״ בסטורי, 4.8 בגוגל. בשלישי פתוח מ־19:30 עד 22:00. מפון נף: מטרו 11 מ־Châtelet עד Arts et Métiers, או 25 דק׳ הליכה. רול 6–15 €. להזמין מראש.'],
+  ['21:30','lrd','משקה אחרון: Little Red Door, 300 מ׳ מ־Hando, מהברים הטובים בעולם. חלופה שקטה: Café Charlot, ממש ליד. ואם רוצים לסיים קרוב למלון, Kong בפון נף.']
+ ],dz:[['d_troca','בזריחה כמעט ריק, אבל מתחת לאייפל בצהריים יש משחק הקליפות, עצומות ומוכרים. כשמצלמים, להחזיק את הטלפון חזק. בא לרקוד? La Morézienne, ‏15 דק׳ הליכה, פתוח בשלישי עד 02:00.'],['d_champdemars','אחרי השקיעה לא להסתובב בפינות החשוכות של הפארק.'],['d_stmichel','חזרה בלילה לאזור המלון: כיכר סן־מישל צפופה.']],his:'אורסיי, הפסגה של האייפל והשייט',her:'Carette מול האייפל, רחוב קלר וההנד־רולים של Hando'},
+ {d:'רביעי 16.12',iso:'2026-12-16',t:'בוקר אחרון וטיסה',w:'לצאת לשדה 3 שעות לפני הטיסה',ra:'',stops:[
+  ['08:30','kozy','בראנץ׳ פרידה ב־Kozy Notre‑Dame, 2 דק׳ מהמלון. פנקייקים, אגז בנדיקט ומאצ׳ה, מנות מ־9 €. אין הזמנות, ובבוקר של יום חול כמעט אין תור.'],
+  ['09:45','hotel','צ׳ק־אאוט (עד 11:00). לטיסה ב־13:00 יוצאים לשדה בערך ב־10:00: ‏RER B מ־Saint‑Michel (‏14 €) או מונית רשמית (‏65 €).']
+ ],dz:[['d_nord','עם מזוודות ב־RER B: לעלות לקרון שיש בו אנשים ולהחזיק את המזוודות. בשדה, רק מונית רשמית.']],his:'הליכה אחרונה לאורך הסן',her:'הבראנץ׳ של Kozy'}
+];
+const BONUS=['poulbot','merveilleux','pedone','bachir','chapon','yanncouvreur','abra','crusbourgogne','gaillon','takuto','carnavalet','panoramas','grandpalais','kavod','damyel','korcarz','laniche','morezienne','cafecheri','libertino','procope','brasseriepres','loulou','songheng','g21','shifu','carbonis','secondempire','eataly','cafecharlot','antiquaires','paulbert','mun','coco','mamiche','janou','rosie','loir','matcha','groletcafe','entrecoteparis','liberte','lateral','piedcochon','flore','chartier','herme','cremieux','trainbleu','stohrer','palaistokyo','rex'];
+// forecast captured 6.12.2026 10:55 (Israel time); later days fall back to the December average
+const WX={stamp:'6.12, 10:55',days:{'2026-12-12':{hi:6,lo:2,p:15,g:18,c:'מעונן'},'2026-12-13':{hi:5,lo:1,p:10,g:27,c:'מעונן חלקית',n:'בלילה: סיכוי קטן (5%) לשלג־גשם'}},avg:{hi:7,lo:3}};
+// opening hours (Paris time). v:1 = checked against a source, v:0 = approximate
+const HRS={
+ grandpalais:['Mo-Su 10:00-13:00,14:00-19:00,20:00-02:00',1],alsace:['Mo-Sa 09:00-19:30; Su 10:00-19:00',0],poulbot:['Mo-Su 12:00-22:00',1],vosges:['Mo-Su 12:00-22:00',1],merveilleux:['Mo-Su 08:00-20:00',0],
+ takuto:['Su 12:00-22:00; Mo off; Tu-Fr 12:00-14:30,18:30-22:30; Sa 12:00-22:30',1],pralus:['Tu-Sa 10:00-19:30; Su 09:00-13:30; Mo off',0],crusbourgogne:['Su 12:30-15:00,19:30-22:30; Mo-Fr 12:00-14:30,19:30-22:30; Sa 12:30-15:00,19:30-22:30',1],
+ gaillon:['Su 11:00-02:00; Mo-Sa 12:00-02:00',1],pedone:['Su-We 13:00-21:30; Th-Sa 13:00-22:30',1],bachir:['Mo-Su 11:00-23:00',0],chapon:['Mo-Su 11:00-19:30',0],yanncouvreur:['Mo-Su 08:30-20:00',0],
+ abra:['Su 09:00-18:30; Mo,Tu off; We-Sa 08:30-19:00',1],damyel:['Su-Th 10:00-19:30; Fr 10:00-15:00; Sa off',0],korcarz:['Su-Th 09:00-20:00; Fr 08:00-15:00; Sa off',1],
+ kavod:['Su 19:30-22:15; Mo-We 12:15-14:15,19:30-22:15; Th 12:15-14:00,19:30-22:15; Fr,Sa off',1],marceau:['Su-Th 08:00-22:00; Fr 08:00-15:00; Sa off',0],xxv:['Su-Th 08:00-19:00; Fr 08:00-15:00; Sa off',0],
+ reserve:['Su-Th 08:00-19:00; Fr 08:00-17:00; Sa off',1],rosetta:['Su-Th 12:00-14:30,19:30-23:00; Fr,Sa off',0],unagi:['Su-We 12:00-14:30,19:30-22:30; Th 12:00-14:30,19:30-23:00; Fr 12:00-14:30; Sa 19:30-23:00',1],
+ stella:['Su-Th 12:00-14:45,19:00-23:00; Fr off; Sa 19:00-23:30',1],bazar:['Su-Th 12:00-15:00,19:00-23:00; Fr 12:00-15:00; Sa off',1],bozen:['Su-Th 12:00-15:00,19:00-23:00; Fr,Sa off',0],
+ laniche:['Tu 18:00-23:00; We 18:00-24:00; Th 18:00-01:00; Fr,Sa 18:00-02:00; Su,Mo off',1],nimoi:['Tu-Sa 18:00-02:00; Su,Mo off',0],morezienne:['Tu-Th 18:00-02:00; Fr,Sa 18:00-05:00; Su,Mo off',1],cafecheri:['Mo-Sa 17:00-02:00; Su off',1],
+ universite:['24/7',1],debilly:['24/7',1],cafehomme:['Su 12:00-16:00,18:30-02:00; Mo-Fr 12:00-14:30,18:30-02:00; Sa 12:00-16:00,18:30-02:00',1],carnavalet:['Tu-Su 10:00-18:00; Mo off',0],panoramas:['Mo-Su 07:00-21:30',0],vendome:['24/7',1],
+ handom:['Su 12:30-15:30,19:00-22:00; Mo-We 12:30-15:30,19:30-22:00; Th 12:30-15:30,19:30-22:30; Fr 12:30-16:00,19:30-23:00; Sa 12:30-16:00,19:00-23:00',1],monttessuy:['24/7',1],carrousel:['Mo,Th,Sa,Su 09:00-18:00; We,Fr 09:00-21:00; Tu off',0],
+ puffy:['Mo-Fr 08:00-18:00; Sa 08:00-19:00; Su 08:00-18:00',1],songheng:['Mo-Sa 11:30-16:00; Su off',1],g21:['Su 12:00-15:00,19:00-22:30; Mo-Th 12:00-14:30,19:00-22:30; Fr 12:00-14:30,19:00-23:00; Sa 12:00-15:00,19:00-23:00',1],
+ mun:['Su 12:00-15:30,19:00-02:00; Mo-Fr 12:00-15:00,19:00-02:00; Sa 12:00-15:30,19:00-02:00',1],moloko:['We-Su 20:00-02:00; Mo,Tu off',0],shifu:['Mo-Su 12:00-14:30,19:00-23:00',0],
+ secondempire:['Mo-Su 12:00-02:00',0],carbonis:['Mo-Su 12:00-14:30,19:00-02:00',1],eataly:['Mo-Su 09:00-23:00',0],loulou:['Su-We 12:00-16:00,19:00-23:00; Th-Sa 12:00-16:00,19:00-23:30',1],
+ cafecharlot:['Mo-Su 07:30-02:00',0],procope:['Mo-Su 12:00-24:00',0],brasseriepres:['Mo-Su 12:00-14:30,19:00-23:00',0],kalamata:['Mo-Su 19:00-02:00',1],
+ coco:['Su 12:00-16:00,19:00-02:00; Mo-Fr 12:00-15:00,19:00-02:00; Sa 12:00-16:00,19:00-02:00',1],verde:['Tu-Su 19:00-02:00; Mo off',1],matignon:['Mo-Fr 08:00-05:00; Sa,Su 10:00-05:00',1],
+ gigi:['Su 12:30-15:00,19:00-23:00; Mo-We 12:00-14:30,19:00-23:00; Th,Fr 12:00-14:30,19:00-23:30; Sa 12:30-15:00,19:00-23:30',1],
+ libertino:['Su 12:00-14:45,18:15-22:00; Mo-Th 12:00-14:00,18:15-22:00; Fr 12:00-14:00,18:15-22:30; Sa 12:00-14:45,18:15-22:30',1],
+ paulbert:['Tu-Sa 12:00-14:00,19:30-22:30; Su,Mo off',1],antiquaires:['Mo-Su 08:00-02:00',1],
+ louvre:['Mo,Th,Sa,Su 09:00-18:00; We,Fr 09:00-21:00; Tu off',1],orsay:['Tu,We,Fr,Sa,Su 09:30-18:00; Th 09:30-21:45; Mo off',1],eiffel:['Mo-Su 09:30-23:45',0],
+ nd:['Mo-We,Fr 07:45-19:00; Th 07:45-22:00; Sa,Su 08:15-19:30',1],sacre:['Mo-Su 06:30-22:30',0],arc:['Mo-Su 10:00-22:30',0],garnier:['Mo-Su 10:00-17:00',0],
+ galeries:['Mo-Sa 10:00-20:30; Su 11:00-20:00',0],shakespeare:['Mo-Su 10:00-20:00',0],flore:['Mo-Su 07:30-01:30',0],kitsune:['Mo-Su 09:30-18:30',0],
+ tenbelles:['Mo-Fr 08:00-17:00; Sa,Su 09:00-18:00',0],boot:['Mo-Su 10:00-17:00',0],carette:['Mo-Su 07:00-23:30',0],consulat:['Mo-Su 10:00-23:00',0],
+ dupain:['Mo-Fr 07:15-19:30; Sa,Su off',0],grolet:['We-Su 09:00-18:00; Mo,Tu off',1],herme:['Mo-Su 10:00-19:00',0],angelina:['Mo-Su 08:00-19:00',0],
+ stohrer:['Mo-Su 08:00-20:30',0],chartier:['Mo-Su 11:30-24:00',0],entrecote:['Mo-Fr 12:00-14:30,18:30-23:00; Sa,Su 12:00-15:00,18:30-23:00',1],
+ pinkmamma:['Mo-Fr 12:00-14:15,18:00-22:45; Sa,Su 12:00-15:15,18:00-23:00',1],trainbleu:['Mo-Su 11:15-14:30,19:00-22:30',0],
+ asfal:['Su-Th 11:00-23:00; Fr 11:00-15:00; Sa off',0],alfi:['Su-Th 11:30-23:00; Fr 11:30-15:30; Sa off',1],murciano:['Su-Th 08:00-20:00; Fr 08:00-15:00; Sa off',0],
+ tourdargent:['Th-Sa 17:00-23:00; Su-We off',0],terrass:['Mo-Su 15:30-01:00',0],perchoir:['Mo-Sa 18:00-02:00; Su off',1],kong:['Mo-Su 12:00-02:00',0],
+ lrd:['Mo-Su 18:00-02:00',0],huchette:['Su-Th 21:00-02:30; Fr,Sa 21:00-04:00',0],rex:['Th-Sa 23:30-06:00; Su-We off',0],badaboum:['Fr,Sa 23:30-06:00; Su-Th off',0],
+ fotostudio:['Mo-Su 11:00-20:00',0],palaistokyo:['We-Su,Mo 12:00-22:00; Tu off',0],samaritaine:['Mo-Su 10:00-20:00',0],centquatre:['Tu-Su 12:00-19:00; Mo off',0],
+ bonton:['Mo-Sa 10:00-19:00; Su off',1],tuileries:['Mo-Su 11:00-23:30',1],champs:['Mo-Su 11:00-22:00',0],ndmarket:['Mo-Su 11:00-21:00',0],
+ madonna:['Mo-Su 12:00-23:00',1],mamiche:['Tu-Fr 08:00-20:00; Sa 08:00-19:00; Su,Mo off',1],alain:['We-Su 09:00-17:00; Mo,Tu off',1],rosie:['Mo-Th 12:00-14:30,18:45-22:30; Fr 12:00-14:30,18:45-23:00; Sa 12:00-15:00,18:45-23:00; Su 12:00-15:00,18:45-22:00',1],janou:['Mo-Su 12:00-02:00',0],bomie:['Mo-Sa 07:30-20:00; Su 08:00-20:00',1],liberte:['Mo-Sa 07:30-20:00; Su 08:30-17:00',1],creme:['Su-Th 08:00-24:00; Fr,Sa 08:00-01:30',1],loir:['Mo-Su 09:00-19:30',1],groletcafe:['Mo-Su 09:00-18:00',1],eclair:['Mo-Sa 09:30-21:30; Su 11:00-20:00',1],enfants:['Tu,We,Fr,Sa 08:30-20:30; Th 08:30-21:30; Su 08:30-17:00; Mo off',0],entrecoteparis:['Mo-Th 11:30-23:00; Fr-Su 11:30-23:30',1],matcha:['Mo-Fr 09:00-20:30; Sa,Su 10:00-20:30',1],creperie:['Mo-Su 12:00-23:00',1],cafebleu:['Mo-Su 08:00-24:00',1],lateral:['Mo-Fr 07:00-02:00; Sa,Su 08:00-02:00',0],kozy:['Mo-Fr 08:30-15:00; Sa,Su 09:30-17:00',0],hando:['Mo-Fr 12:00-15:00,19:00-22:00; Sa,Su 12:30-16:00,19:00-22:00',1],piedcochon:['24/7',1]
+};
+const DN=['Su','Mo','Tu','We','Th','Fr','Sa'],DH=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+const OH={};
+for(const id in HRS){const sch=Array.from({length:7},()=>[]);const s=HRS[id][0];
+ if(s==='24/7'){for(let d=0;d<7;d++)sch[d].push([0,1440])}
+ else s.split(';').forEach(seg=>{seg=seg.trim();if(!seg)return;const sp=seg.indexOf(' ');const ds=seg.slice(0,sp),ts=seg.slice(sp+1).trim();const days=[];
+  ds.split(',').forEach(r=>{const [a,b]=r.split('-');const ia=DN.indexOf(a),ib=b?DN.indexOf(b):ia;for(let d=ia;;d=(d+1)%7){days.push(d);if(d===ib)break}});
+  if(ts==='off')return;
+  ts.split(',').forEach(t=>{const [a,b]=t.split('-');const m=x=>{const [h,mi]=x.split(':');return +h*60+ +mi};let st=m(a),en=m(b);
+   days.forEach(d=>{if(en>st)sch[d].push([st,en]);else{sch[d].push([st,1440]);sch[(d+1)%7].push([0,en])}})})});
+ OH[id]=sch}
+const hm=m=>{m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+// status of place at weekday d, minute m
+function stat(id,d,m){const sch=OH[id];if(!sch)return null;
+ const cur=sch[d].find(([a,b])=>m>=a&&m<b);
+ if(cur){let end=cur[1];if(end===1440){const nx=sch[(d+1)%7].find(([a])=>a===0);if(nx)end=1440+nx[1]}return {open:true,until:end>=2880?null:hm(end),v:HRS[id][1]}}
+ for(let k=0;k<8;k++){const dd=(d+k)%7;const nx=sch[dd].filter(([a])=>k>0||a>m).sort((x,y)=>x[0]-y[0])[0];if(nx)return {open:false,next:hm(nx[0]),nd:k===0?'':k===1?'מחר':'ביום '+DH[dd],v:HRS[id][1]}}
+ return {open:false,next:null,v:HRS[id][1]}}
+function parisNow(){const p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);
+ return {d:DN.indexOf(p.weekday.slice(0,2)),m:(+p.hour%24)*60+ +p.minute,iso:p.year+'-'+p.month+'-'+p.day,t:(p.hour%24).toString().padStart(2,'0')+':'+p.minute}}
+function pill(s,mode){if(!s)return '';const ap=s.v?'':' (בערך)';
+ if(s.open)return `<span class="st op">● ${mode==='plan'?'פתוח בשעה הזו':'פתוח עכשיו'}${s.until?' · עד '+s.until:' · 24/7'}${ap}</span>`;
+ return `<span class="st cl">● ${mode==='plan'?'סגור בשעה הזו':'סגור עכשיו'}${s.next?' · נפתח '+(s.nd?s.nd+' ':'')+'ב־'+s.next:''}${ap}</span>`}
+const nowPill=id=>{const n=parisNow();return pill(stat(id,n.d,n.m),'now')};
+
+/* ---------- live weather (works when hosted, e.g. GitHub Pages; inside Claude it falls back to the stored forecast) ---------- */
+const WCODE=c=>c===0?'בהיר':c<=2?'מעונן חלקית':c===3?'מעונן':c<=48?'ערפל':c<=57?'טפטוף':c<=67?'גשם':c<=77?'שלג':c<=82?'ממטרים':c<=86?'שלג':'סופת רעמים';
+async function liveWeather(){
+ try{const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),6000);
+  const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=48.853&longitude=2.344&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_gusts_10m_max,weather_code&timezone=Europe%2FParis&forecast_days=16',{signal:ctl.signal});clearTimeout(to);
+  if(!r.ok)return;const j=await r.json();const D=j.daily;if(!D||!D.time)return;
+  D.time.forEach((t,i)=>{WX.days[t]={hi:Math.round(D.temperature_2m_max[i]),lo:Math.round(D.temperature_2m_min[i]),p:D.precipitation_probability_max[i]??0,g:Math.round(D.wind_gusts_10m_max[i]),c:WCODE(D.weather_code[i])}});
+  const n=new Date();WX.stamp='עכשיו, '+n.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})+' (חי · Open‑Meteo)';WX.live=true;
+  const tile=document.getElementById('wxTile');
+  if(tile){const td=DAYS.map(x=>[x,WX.days[x.iso]]).filter(([,f])=>f);const c=j.current;
+   tile.innerHTML=`<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/></svg></span><span class="lab">מזג אוויר חי · מתעדכן אוטומטית</span><b class="big">${c?Math.round(c.temperature_2m)+'° בפריז עכשיו':''}</b><span>${c?WCODE(c.weather_code):''}</span><div class="wx">${td.slice(0,3).map(([x,f])=>`<div>${esc(x.d.split(' ')[0])}<b>${f.lo}°–${f.hi}°</b>${f.p}% גשם</div>`).join('')}</div>`}
+  if(!document.getElementById('itinerary').hidden)showDay(curDayTab);
+ }catch(e){}
+}
+liveWeather();setInterval(liveWeather,30*60*1000);
+
+/* ---------- itinerary ---------- */
+const tabs=document.getElementById('tabs'),dv=document.getElementById('dayview');
+tabs.innerHTML=DAYS.map((x,i)=>`<button class="tab" role="tab" id="t${i}" aria-selected="${i===0}" data-i="${i}">יום ${i+1}<small>${esc(x.d)}</small></button>`).join('');
+function dirLink(day){
+ const pts=[];day.stops.forEach(s=>{const p=P[s[1]];if(!pts.length||pts[pts.length-1]!==p)pts.push(p)});
+ const ll=p=>p.lat+','+p.lng;
+ if(pts.length<2)return gm(pts[0]);
+ const way=pts.slice(1,-1).slice(0,8).map(ll).join('|');
+ return 'https://www.google.com/maps/dir/?api=1&origin='+ll(pts[0])+'&destination='+ll(pts[pts.length-1])+(way?'&waypoints='+encodeURIComponent(way):'')+'&travelmode=walking';
+}
+function wxBox(x){const f=WX.days[x.iso];
+ if(f){const tips=[];if(f.p>=50)tips.push('סיכוי גבוה לגשם. '+(x.ra?x.ra.replace(/^אם יורד גשם:\s*/,''):'כדאי לתכנן חלופות מקורות.'));if(f.g>=40)tips.push('רוח חזקה: לוותר על גגות פתוחים ועל השייט.');if(f.lo<=2)tips.push('קר מאוד בערב: כפפות, צעיף ושכבה תרמית.');if(!tips.length)tips.push('מזג אוויר נוח לטיול. מעיל חם, ומטרייה קטנה בתיק ליתר ביטחון.');
+  return `<div class="wxbox"><span class="t">${f.lo}°–${f.hi}°</span><div><p><b>${esc(f.c)}</b> · ${f.p}% גשם · משבי רוח עד ${f.g} קמ״ש${f.n?' · '+esc(f.n):''}</p><p class="tip">${esc(tips.join(' '))}</p><p class="small muted">${WX.live?'עודכן '+WX.stamp:'תחזית מ־'+WX.stamp}</p></div></div>`}
+ return `<div class="wxbox"><span class="t">${WX.avg.lo}°–${WX.avg.hi}°</span><div><p><b>ממוצע עונתי</b>: התחזית ליום הזה עוד לא פורסמה.</p><p class="tip">${esc(x.ra||'מעיל חם ומטרייה קטנה.')}</p></div></div>`}
+function nowBar(x){const n=parisNow();if(n.iso!==x.iso)return '';return `<div class="nowbar"><b>היום!</b> השעה בפריז עכשיו: <b>${n.t}</b>. הסטטוסים מתעדכנים כל דקה.</div>`}
+let curDayTab=0;
+function showDay(i){curDayTab=i;
+ const x=DAYS[i];
+ [...tabs.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+ dv.innerHTML=`<article class="day" role="tabpanel" aria-labelledby="t${i}">
+ <div class="dayhead"><div><span class="muted">יום ${i+1} · ${esc(x.d)}</span><h3>${esc(x.t)}</h3>
+ <div class="pills">${x.w?`<span class="w">${esc(x.w)}</span>`:''}<span>${x.stops.length} תחנות</span></div></div>
+ <div class="dayact"><a class="btn pri" href="${dirLink(x)}" target="_blank" rel="noopener">מסלול היום בגוגל מפות ↗</a><button class="btn" type="button" data-show="${i+1}">הצג במפה 3D</button></div></div>
+ ${wxBox(x)}
+ ${nowBar(x)}
+ <ol class="stops">${x.stops.map((s,si)=>{const p=P[s[1]];const dd=new Date(x.iso+'T12:00:00').getDay();const [hh,mm]=s[0].split(':');const plan=stat(p.id,dd,+hh*60+ +mm);const n=parisNow();const isToday=n.iso===x.iso;const nxt=x.stops[si+1];const tm=t=>{const [a,b]=t.split(':');return +a*60+ +b};const cur=isToday&&n.m>=tm(s[0])&&(!nxt||n.m<tm(nxt[0]));
+  return `<li class="stop${cur?' now':''}${isV(p.id)?' done':''}"><time>${s[0]}</time><div><h4><span class="dot" style="background:${CAT[p.c].c}"></span>${esc(p.n)}${cur?' <span class="st op" style="background:#1f3fae;color:#fff">אתם כאן עכשיו</span>':''}</h4><p>${esc(s[2])}</p><div class="sts">${pill(plan,'plan')}${isToday?nowPill(p.id):''}${p.id!=='hotel'?vBtn(p.id):''}</div><div class="meta">${p.h?`<span>${esc(p.h)}</span>`:''}<a href="${gm(p)}" target="_blank" rel="noopener">גוגל מפות ↗</a></div></div></li>`}).join('')}</ol>
+ <div class="dz"><b>⚠ מקומות מסוכנים היום (${x.dz.length})</b><ul>${x.dz.map(([id,note])=>`<li><b>${esc(P[id].n)}:</b> ${esc(note)} <a href="${gm(P[id])}" target="_blank" rel="noopener">מפה ↗</a></li>`).join('')}</ul></div>
+ <div class="hisher"><div><b>בשבילו (נופים ומוזיאונים):</b> ${esc(x.his)}</div><div><b>בשבילה (קפה ואוכל):</b> ${esc(x.her)}</div></div></article>`;
+ try{localStorage.setItem('ff_day',i)}catch(e){}
+}
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)showDay(+b.dataset.i)});
+tabs.addEventListener('keydown',e=>{const cur=[...tabs.children].findIndex(b=>b.getAttribute('aria-selected')==='true');let n=cur;if(e.key==='ArrowLeft')n=Math.min(DAYS.length-1,cur+1);else if(e.key==='ArrowRight')n=Math.max(0,cur-1);else return;showDay(n);tabs.children[n].focus();tabs.children[n].scrollIntoView({inline:'nearest',block:'nearest'})});
+document.addEventListener('click',e=>{const v=e.target.closest('[data-v]');if(v){e.preventDefault();toggleV(v.dataset.v);return}const g=e.target.closest('[data-go]');if(g){e.preventDefault();location.hash='map';const id=g.dataset.go;setTimeout(()=>window.mapFocus&&window.mapFocus(id),500)}});
+dv.addEventListener('click',e=>{const b=e.target.closest('[data-show]');if(b){location.hash='map';setTimeout(()=>window.setDay&&window.setDay(+b.dataset.show),300)}});
+let sd=0;try{sd=+(localStorage.getItem('ff_day')||0)}catch(e){}
+{const n=parisNow();const ti=DAYS.findIndex(x=>x.iso===n.iso);if(ti>=0)sd=ti}
+setInterval(()=>{if(!document.getElementById('itinerary').hidden)showDay(curDayTab);renderLists()},60000);
+showDay(sd>=0&&sd<DAYS.length?sd:0);
+function renderBonus(){document.getElementById('bonus').innerHTML=BONUS.filter(id=>!isV(id)).map(id=>`<a href="${gm(P[id])}" target="_blank" rel="noopener">${esc(P[id].n)}</a>`).join(' · ')||'הכול סומן ✓'}
+renderBonus();
+
+/* ---------- lists ---------- */
+const item=p=>`<div class="item${isV(p.id)?' done':''}"><b><span class="dot" style="background:${CAT[p.c].c}"></span>${esc(p.n)} ${nowPill(p.id)}</b><p>${esc(p.t)}</p><div class="meta">${p.h?`<span>${esc(p.h)}</span>`:''}<a href="${gm(p)}" target="_blank" rel="noopener">גוגל מפות ↗</a>${p.c!=='danger'?`<a href="${ge(p)}" target="_blank" rel="noopener">תלת־ממד ↗</a>`+vBtn(p.id):''}</div></div>`;
+const byC=c=>PL.map(r=>P[r[0]]).filter(p=>p.c===c);
+function renderLists(){
+document.getElementById('nogalist').innerHTML=Object.keys(NSUB).map(k=>{const ps=PL.filter(r=>r[5]==='noga'&&r[8]===k).map(r=>P[r[0]]);return `<details class="card"${k==='bake'||k==='cafe'?' open':''}><summary><b>${NSUB[k]}</b> <span class="muted">(${ps.length})</span></summary><ul style="margin:10px 0 0;padding-inline-start:18px;font-size:14px">${ps.map(p=>`<li><a href="${gm(p)}" target="_blank" rel="noopener">${esc(p.n)}</a></li>`).join('')}</ul></details>`}).join('');
+document.getElementById('foodcols').innerHTML=[['pastry','מאפים וקינוחים'],['cafe','בתי קפה מיוחדים'],['food','מסעדות']].map(([c,h])=>`<div><h3 style="margin-bottom:10px">${h}</h3><div class="list">${byC(c).map(item).join('')}</div></div>`).join('');
+document.getElementById('storylist').innerHTML=STORY.map(g=>`<details class="card" open><summary><b>${esc(g.h)}</b> <span class="muted">(${g.ids.filter(i=>P[i]).length})</span></summary><p class="muted" style="margin:8px 0">${esc(g.n)}</p><div class="list">${g.ids.filter(i=>P[i]).map(i=>item(P[i])).join('')}</div></details>`).join('');
+document.getElementById('kosherlist').innerHTML=byC('kosher').map(item).join('');
+document.getElementById('boothlist').innerHTML=byC('booth').map(item).join('');
+document.getElementById('nightcols').innerHTML=[['bar','רופטופים וברים (פתוחים בחורף)'],['club','מועדונים וג׳אז']].map(([c,h])=>`<div><h3 style="margin-bottom:10px">${h}</h3><div class="list">${byC(c).map(item).join('')}</div></div>`).join('');
+document.getElementById('dangerlist').innerHTML=byC('danger').map(item).join('')+`<div class="item"><b><span class="dot" style="background:#ff3b3b"></span>שדה התעופה · מוניות מזויפות</b><p>רק מתחנת המוניות הרשמית. מונית רשמית מזוהה בשלט ״TAXI PARISIEN״ על הגג ובמונה. ב־RER B כדאי לשמור את המזוודות לידכם.</p></div>`;
+}
+renderLists();
+const APPS=[['Bonjour RATP','#1f3fae','R','כרטיסים בטלפון, מסלולים ומצב השביתות בזמן אמת'],['IDF Mobilités','#2f6fb0','I','האפליקציה הרשמית לכרטיסים וטעינת Navigo Easy'],['Citymapper','#2fb563','C','ניווט בתחבורה ציבורית הכי טוב בפריז, עם התראות'],['G7 Taxi','#121a33','G7','הזמנת מונית רשמית, כולל מחיר קבוע לשדה'],['Uber / Bolt','#000000','U','השוואת מחירים לנסיעות ערב'],['TheFork','#00a082','F','הזמנת מסעדות, ולפעמים 20%–50% הנחה'],['Google Maps','#ea4335','M','לייבא את המפה של הטיול (בחלק האחרון בעמוד)'],['Too Good To Go','#00615f','T','מאפים של מאפיות בזול בסוף היום'],['Google Translate','#4285f4','文','מצלמה לתפריטים בצרפתית']];
+document.getElementById('appgrid').innerHTML=APPS.map(a=>`<div class="card app"><span class="ic" style="background:${a[1]}">${a[2]}</span><div><b>${a[0]}</b><p>${a[3]}</p></div></div>`).join('');
+
+/* ---------- export ---------- */
+document.getElementById('pcount').textContent=PL.length;
+document.getElementById('daylinks').innerHTML=DAYS.map((x,i)=>`<a href="${dirLink(x)}" target="_blank" rel="noopener">יום ${i+1} · ${esc(x.d)} ↗</a>`).join('');
+const xe=s=>String(s).replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
+function kml(onlyD){
+ let o='<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>'+(onlyD?'פריז · אזורים מסוכנים':'פון ופון בפריז')+'</name>\n';
+ Object.keys(CAT).forEach(c=>{o+=`<Style id="${c}"><IconStyle><color>ff${CAT[c].c.slice(5,7)}${CAT[c].c.slice(3,5)}${CAT[c].c.slice(1,3)}</color></IconStyle></Style>\n`});
+ Object.keys(CAT).forEach(c=>{const ps=byC(c);if(!ps.length||(onlyD&&c!=='danger'))return;o+=`<Folder><name>${xe(CAT[c].n)}</name>\n`;ps.forEach(p=>{o+=`<Placemark><name>${xe(p.n)}</name><description>${xe(p.t+(p.h?' · '+p.h:'')+' · '+p.q)}</description><styleUrl>#${c}</styleUrl><Point><coordinates>${p.lng},${p.lat},0</coordinates></Point></Placemark>\n`});o+='</Folder>\n'});
+ const circ=(p,r)=>{const a=[];for(let k=0;k<=40;k++){const t=k/40*2*Math.PI;a.push((p.lng+r*Math.sin(t)/(111320*Math.cos(p.lat*Math.PI/180))).toFixed(6)+','+(p.lat+r*Math.cos(t)/110570).toFixed(6)+',0')}return a.join(' ')};
+ o+='<Style id="zone"><LineStyle><color>ff3b3bff</color><width>3</width></LineStyle><PolyStyle><color>553b3bff</color></PolyStyle></Style>\n<Folder><name>אזורים מסוכנים (שטחים)</name>\n';
+ byC('danger').forEach(p=>{o+=`<Placemark><name>⚠ ${xe(p.n)}</name><description>${xe(p.t)}</description><styleUrl>#zone</styleUrl><Polygon><outerBoundaryIs><LinearRing><coordinates>${circ(p,DR[p.id]||200)}</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>\n`});
+ o+='</Folder>\n';
+ return o+'</Document></kml>';
+}
+function csv(){return 'name,category,latitude,longitude,notes\n'+PL.map(r=>{const p=P[r[0]];return [p.n,CAT[p.c].n,p.lat,p.lng,p.t+(p.h?' · '+p.h:'')].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')}).join('\n')}
+const toast=document.getElementById('toast');let tt;
+function say(m){toast.textContent=m;toast.hidden=false;clearTimeout(tt);tt=setTimeout(()=>toast.hidden=true,2600)}
+async function copy(t,m){try{await navigator.clipboard.writeText(t);say(m)}catch(e){say('ההעתקה נחסמה. נסו שוב או השתמשו בהורדה')}}
+document.getElementById('cpkml').onclick=()=>copy(kml(),'KML הועתק. שמרו כקובץ fon-fon-paris.kml');
+document.getElementById('cpcsv').onclick=()=>copy(csv(),'CSV הועתק');
+document.getElementById('cpdz').onclick=()=>copy(kml(true),'שכבת הסכנות הועתקה. שמרו כקובץ paris-danger.kml');
+let dl=null;
+if(!(window.claude&&window.claude.use)){['dlkml','dldz'].forEach(id=>document.getElementById(id).hidden=false);dl={save:async({filename,data})=>{const b=data instanceof Blob?data:new Blob([data],{type:'application/vnd.google-earth.kml+xml'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=filename;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}}}
+if(window.claude&&window.claude.use){window.claude.use('downloads').then(d=>{if(d){dl=d;document.getElementById('dlkml').hidden=false;document.getElementById('dldz').hidden=false}}).catch(()=>{})}
+async function saveK(name,txt){
+ if(!dl)return;
+ try{await dl.save({filename:name,data:new Blob([txt],{type:'application/vnd.google-earth.kml+xml'})});say('הקובץ נשמר')}
+ catch(e){try{await dl.save({filename:name,data:txt});say('הקובץ נשמר')}catch(e2){say('ההורדה בוטלה. אפשר להעתיק את ה־KML במקום')}}
+}
+document.getElementById('dlkml').onclick=()=>saveK('fon-fon-paris.kml',kml());
+document.getElementById('dldz').onclick=()=>saveK('paris-danger-zones.kml',kml(true));
+
+/* ---------- 3D map ---------- */
+const plist=document.getElementById('plist');
+const dayOf={};DAYS.forEach((x,i)=>x.stops.forEach(s=>{(dayOf[s[1]]=dayOf[s[1]]||new Set()).add(i+1)}));
+function renderList(day){
+ const ps=PL.map(r=>P[r[0]]).filter(p=>!day||(dayOf[p.id]&&dayOf[p.id].has(day)));
+ plist.innerHTML=ps.map(p=>`<div class="pl"><b><span class="dot" style="background:${CAT[p.c].c}"></span>${esc(p.n)}</b><span class="muted">${esc(CAT[p.c].n)}${p.h?' · '+esc(p.h):''}</span><br><a href="${gm(p)}" target="_blank" rel="noopener">פתיחה בגוגל מפות ↗</a></div>`).join('');
+}
+renderList(0);
+const dayf=document.getElementById('dayf');
+dayf.innerHTML+=DAYS.map((x,i)=>`<option value="${i+1}">יום ${i+1} · ${esc(x.d)}</option>`).join('');
+const legend=document.getElementById('legend');
+const vis={};Object.keys(CAT).forEach(c=>vis[c]=true);
+legend.innerHTML=Object.keys(CAT).map(c=>`<button class="chip" type="button" aria-pressed="true" data-c="${c}"><span class="dot" style="background:${CAT[c].c};box-shadow:none"></span>${CAT[c].n}</button>`).join('');
+
+const dangerDay={};DAYS.forEach((x,i)=>x.dz.forEach(([id])=>{(dangerDay[id]=dangerDay[id]||new Set()).add(i+1)}));
+document.getElementById('bdays').innerHTML=DAYS.map((x,i)=>`<li><b>${i+1}</b><span>${esc(x.t)}</span><span>${esc(x.d)}</span></li>`).join('');
+{const now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),dep=new Date(2026,11,12),end=new Date(2026,11,16);const d=Math.round((dep-t0)/864e5);
+ const n=document.getElementById('cdn'),t=document.getElementById('cdt');
+ if(d>1){n.textContent=d;t.textContent='ימים לטיסה'}else if(d===1){n.textContent='מחר';t.textContent='טסים!'}else if(t0<=end){n.textContent='יום '+(1-d);t.textContent='בפריז'}else{n.textContent='♥';t.textContent='היה מושלם'}}
+
+/* ---------- shared 3D city ---------- */
+const PJ={A:6378137,E:0.0818191910428158,N:0.7256077650532695,F:1.8428979224021063,R0:6055612.049875985,L0:3*Math.PI/180};
+const tq=p=>Math.tan(Math.PI/4-p/2)/Math.pow((1-PJ.E*Math.sin(p))/(1+PJ.E*Math.sin(p)),PJ.E/2);
+const pr=(lat,lng)=>{const r=PJ.A*PJ.F*Math.pow(tq(lat*Math.PI/180),PJ.N),th=PJ.N*(lng*Math.PI/180-PJ.L0);return [700000+r*Math.sin(th)-652000,6600000+PJ.R0-r*Math.cos(th)-6862000]};
+let RL=null;
+const ground=(x,y)=>{if(!RL)return 0;const gx=(x-RL.x0)/RL.pas-0.5,gy=(y-RL.y0)/RL.pas-0.5;const i=Math.max(0,Math.min(RL.l-2,Math.floor(gx))),j=Math.max(0,Math.min(RL.h-2,Math.floor(gy)));const fx=Math.max(0,Math.min(1,gx-i)),fy=Math.max(0,Math.min(1,gy-j));const g=RL.g,l=RL.l;return (g[i+j*l]*(1-fx)+g[i+1+j*l]*fx)*(1-fy)+(g[i+(j+1)*l]*(1-fx)+g[i+1+(j+1)*l]*fx)*fy};
+const progFns=new Set();const progSay=m=>progFns.forEach(f=>f(m));
+let CITY=null;
+const b64=t=>{const bin=atob(t.trim());const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u.buffer};
+function loadCity(){
+ if(CITY)return CITY;
+ CITY=(async()=>{
+  const T=window.THREE;const tick=()=>new Promise(r=>setTimeout(r,0));
+  const r=await fetch('paris3d.txt');if(!r.ok)throw new Error('http '+r.status);
+  let buf;
+  if(r.body&&r.body.getReader){const tot=+r.headers.get('content-length')||2118688;const rd=r.body.getReader();const parts=[];let got=0;
+   for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;progSay('טוען את פריז… '+Math.min(100,Math.round(got/tot*100))+'%')}
+   const u=new Uint8Array(got);let q=0;parts.forEach(p=>{u.set(p,q);q+=p.length});buf=b64(new TextDecoder().decode(u))}
+  else buf=b64(await r.text());
+  const dv=new DataView(buf);if(String.fromCharCode(dv.getUint8(0),dv.getUint8(1),dv.getUint8(2),dv.getUint8(3))!=='PF3D')throw new Error('format');
+  const hl=dv.getUint32(4,true);const head=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,8,hl)));let o=8+hl;
+  const layer=wh=>{const n=dv.getUint32(o,true);o+=4;const lens=new Uint16Array(buf,o,n);o+=2*n;let hts=null,sols=null;if(wh){hts=new Uint8Array(buf,o,n);o+=n;sols=new Uint8Array(buf,o,n);o+=n;if(o%2)o++}let P=0;for(let i=0;i<n;i++)P+=lens[i];const xy=new Int16Array(buf,o,2*P);o+=4*P;return {n,lens,hts,sols,xy,P}};
+  const bat=layer(true),mon=layer(true);
+  while(o%4)o++;const nv=dv.getUint32(o,true),nt=dv.getUint32(o+4,true);o+=8;const wxy=new Int16Array(buf,o,2*nv);o+=4*nv;while(o%4)o++;const wi=new Uint32Array(buf,o,3*nt);o+=12*nt;
+  const arr=layer(false);
+  const R=head.relief;RL={x0:R.x0,y0:R.y0,pas:R.pas,l:R.l,h:R.h,g:new Uint8Array(buf,o,R.l*R.h)};
+  const out={};
+  {const l=R.l,h=R.h,p=new Float32Array(l*h*3);for(let j=0;j<h;j++)for(let i=0;i<l;i++){const k=(i+j*l)*3;p[k]=R.x0+(i+.5)*R.pas;p[k+1]=RL.g[i+j*l]-0.8;p[k+2]=-(R.y0+(j+.5)*R.pas)}
+   const ix=[];for(let j=0;j<h-1;j++)for(let i=0;i<l-1;i++){const a=i+j*l,b=a+1,c=a+l,d=c+1;ix.push(a,b,c,b,d,c)}
+   const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));g.setIndex(ix);g.computeVertexNormals();out.ground=g}
+  {const p=new Float32Array(nv*3);for(let i=0;i<nv;i++){const x=wxy[2*i],y=wxy[2*i+1];p[3*i]=x;p[3*i+1]=ground(x,y)+0.6;p[3*i+2]=-y}
+   const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));g.setIndex(new T.BufferAttribute(wi,1));g.computeVertexNormals();out.water=g}
+  out.arr=[];{let q=0;for(let r2=0;r2<arr.n;r2++){const pts=[];for(let k=0;k<arr.lens[r2];k++){const x=arr.xy[2*(q+k)],y=arr.xy[2*(q+k)+1];pts.push(new T.Vector3(x,ground(x,y)+4,-y))}q+=arr.lens[r2];out.arr.push(new T.BufferGeometry().setFromPoints(pts))}}
+  const extrude=async(L,mon)=>{
+   const P=L.P,pos=new Float32Array(P*15),col=new Uint8Array(P*15),idx=new Uint32Array(P*9);let vi=0,ii=0,o2=0;
+   const put=(x,y,z,r,g,b)=>{const k=vi*3;pos[k]=x;pos[k+1]=y;pos[k+2]=-z;col[k]=r>255?255:r;col[k+1]=g>255?255:g;col[k+2]=b>255?255:b;return vi++};
+   for(let b=0;b<L.n;b++){
+    const n=L.lens[b],h=L.hts[b],base=L.sols[b]-0.6,top=base+h;
+    const v=0.88+((Math.imul(b+7,2654435761)>>>0)%1000)/1000*0.2;
+    let wr,wg,wb,rr,rg,rb;
+    if(mon){wr=236;wg=228;wb=210;rr=164;rg=170;rb=172}else if(h>42){wr=176;wg=190;wb=204;rr=150;rg=160;rb=170}else{wr=226;wg=212;wb=188;rr=112;rg=122;rb=134}
+    const vec=[];for(let k=0;k<n;k++)vec.push(new T.Vector2(L.xy[2*(o2+k)],L.xy[2*(o2+k)+1]));
+    for(let k=0;k<n;k++){const a=vec[k],c=vec[(k+1)%n];const s=0.66;
+     const v0=put(a.x,base,a.y,wr*v*s,wg*v*s,wb*v*s);put(c.x,base,c.y,wr*v*s,wg*v*s,wb*v*s);put(c.x,top,c.y,wr*v,wg*v,wb*v);put(a.x,top,a.y,wr*v,wg*v,wb*v);
+     idx[ii++]=v0;idx[ii++]=v0+1;idx[ii++]=v0+2;idx[ii++]=v0;idx[ii++]=v0+2;idx[ii++]=v0+3}
+    const r0=vi;for(let k=0;k<n;k++)put(vec[k].x,top,vec[k].y,rr*v,rg*v,rb*v);
+    const tri=T.ShapeUtils.triangulateShape(vec.slice(),[]);for(const t of tri){idx[ii++]=r0+t[0];idx[ii++]=r0+t[1];idx[ii++]=r0+t[2]}
+    o2+=n;if(b%4000===3999){progSay('בונה את העיר… '+Math.round(b/L.n*100)+'%');await tick()}
+   }
+   const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos.subarray(0,vi*3),3));g.setAttribute('color',new T.BufferAttribute(col.subarray(0,vi*3),3,true));g.setIndex(new T.BufferAttribute(idx.subarray(0,ii),1));return g};
+  out.bld=await extrude(bat,false);out.mon=await extrude(mon,true);
+  return out;
+ })();
+ return CITY;
+}
+// lit windows on facades (procedural, from world position)
+function addWindows(mat,u){
+ mat.onBeforeCompile=sh=>{sh.uniforms.uWin=u;
+  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;').replace('#include <project_vertex>','#include <project_vertex>\nvWP=(modelMatrix*vec4(transformed,1.0)).xyz;');
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;uniform float uWin;\nfloat h21(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}')
+   .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
+   if(uWin>0.0){vec3 wn=normalize(cross(dFdx(vWP),dFdy(vWP)));
+    if(abs(wn.y)<0.3){float u=(abs(wn.x)>abs(wn.z))?vWP.z:vWP.x;vec2 c=vec2(floor(u/3.2),floor(vWP.y/3.3));vec2 f=vec2(fract(u/3.2),fract(vWP.y/3.3));
+     float win=step(0.22,f.x)*step(f.x,0.72)*step(0.28,f.y)*step(f.y,0.82);float r=h21(c+floor(vWP.xz/37.0)*7.0);float lit=step(0.58,r);
+     totalEmissiveRadiance+=mix(vec3(1.0,0.66,0.32),vec3(1.0,0.86,0.6),fract(r*7.0))*win*lit*uWin*(0.7+0.6*fract(r*13.0));}}`)};
+ mat.customProgramCacheKey=()=>'win';
+}
+function landmarks(sc,T,glow,shadow){
+ const bronze=new T.MeshStandardMaterial({color:0x6e5238,roughness:.55,metalness:.45,emissive:glow?0xffa238:0x000000,emissiveIntensity:glow?0.9:0});
+ {const [x,y]=pr(48.85826,2.2945);const g=new T.Group();
+  const seg=(a,b,r1,r2)=>{const va=new T.Vector3(...a),vb=new T.Vector3(...b);const c=new T.Mesh(new T.CylinderGeometry(r2,r1,va.distanceTo(vb),6),bronze);c.position.copy(va).add(vb).multiplyScalar(.5);c.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),vb.clone().sub(va).normalize());g.add(c)};
+  for(const [sx,sz] of [[1,1],[1,-1],[-1,1],[-1,-1]]){seg([sx*62,0,sz*62],[sx*34,57,sz*34],12,9);seg([sx*34,57,sz*34],[sx*20,116,sz*20],9,6);seg([sx*20,116,sz*20],[sx*8,200,sz*8],6,3.5);seg([sx*8,200,sz*8],[sx*3,276,sz*3],3.5,2)}
+  [[57,78,7],[116,44,5],[278,12,10]].forEach(([yy,w,hh])=>{const b=new T.Mesh(new T.BoxGeometry(w,hh,w),bronze);b.position.y=yy;g.add(b)});
+  for(const [ax,az,ry] of [[0,62,0],[0,-62,0],[62,0,Math.PI/2],[-62,0,Math.PI/2]]){const t=new T.Mesh(new T.TorusGeometry(40,2.2,6,24,Math.PI),bronze);t.position.set(ax*0.8,8,az*0.8);t.rotation.y=ry;g.add(t)}
+  const sp=new T.Mesh(new T.CylinderGeometry(0.8,3,52,6),bronze);sp.position.y=304;g.add(sp);
+  if(glow){const pl=new T.PointLight(0xffb050,2.2,900,1.6);pl.position.y=140;g.add(pl);const bc=new T.Mesh(new T.SphereGeometry(4,8,6),new T.MeshBasicMaterial({color:0xfff1c8}));bc.position.y=332;g.add(bc)}
+  g.position.set(x,ground(x,y),-y);g.rotation.y=0.76;g.traverse(c=>{if(c.isMesh)c.castShadow=shadow});sc.add(g)}
+ {const [x,y]=pr(48.86106,2.33583);const m=new T.Mesh(new T.ConeGeometry(24.7,21.6,4),new T.MeshStandardMaterial({color:0xbcd8ea,roughness:.08,metalness:.6,transparent:true,opacity:.82,emissive:glow?0xffd9a0:0x000000,emissiveIntensity:glow?0.6:0}));m.position.set(x,ground(x,y)+10.8,-y);m.rotation.y=Math.PI/4+0.45;sc.add(m)}
+}
+
+/* ---------- hero: real Paris at dusk ---------- */
+let heroReady=false;
+function initHero(){
+ const T=window.THREE;const host=document.getElementById('heroScene');if(!T||!host)return;
+ let ren;try{ren=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){return}
+ const W=()=>host.clientWidth||innerWidth,H=()=>host.clientHeight||600;
+ ren.setPixelRatio(Math.min(1.5,devicePixelRatio));ren.setSize(W(),H());ren.setClearColor(0,0);host.appendChild(ren.domElement);
+ const sc=new T.Scene();sc.fog=new T.Fog(0xd17f78,2600,12000);
+ const cam=new T.PerspectiveCamera(36,W()/H(),5,30000);
+ sc.add(new T.HemisphereLight(0x8e86d8,0x2a1f3a,0.6));
+ const sun=new T.DirectionalLight(0xff9a55,1.25);sun.position.set(-8000,650,1500);sc.add(sun);
+ const mB=new T.MeshStandardMaterial({vertexColors:true,flatShading:true,roughness:.85,side:T.DoubleSide,color:0xa79bb0});addWindows(mB,{value:1});
+ const TG=new T.Vector3(-1650,40,150);
+ const narrow=W()<700;
+ let ok=false;
+ const sky=new T.Mesh(new T.SphereGeometry(20000,32,16),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:{},
+  vertexShader:'varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+  fragmentShader:'varying vec3 vP;void main(){vec3 vD=normalize(vP);float h=max(vD.y,0.0);vec3 hz=vec3(0.82,0.50,0.47);vec3 c=mix(hz,vec3(0.86,0.52,0.45),smoothstep(0.0,0.05,h));c=mix(c,vec3(0.66,0.35,0.47),smoothstep(0.05,0.16,h));c=mix(c,vec3(0.22,0.16,0.42),smoothstep(0.16,0.36,h));c=mix(c,vec3(0.043,0.063,0.19),smoothstep(0.36,0.8,h));float s=pow(max(dot(vD,normalize(vec3(-1.0,0.02,0.15))),0.0),60.0);c+=vec3(1.0,0.66,0.35)*s*0.45*smoothstep(0.0,0.07,h)*(1.0-smoothstep(0.07,0.3,h));if(vD.y<0.0)c=hz;gl_FragColor=vec4(c,1.0);}'}));
+ sky.renderOrder=-1;sc.add(sky);
+ const place=t=>{const a=0.12+Math.sin(t*0.035)*0.22,R=narrow?3800:3150;cam.position.set(TG.x+Math.cos(a)*R,narrow?700:640,TG.z+Math.sin(a)*R);cam.lookAt(TG);sky.position.copy(cam.position)};
+ const offs=()=>{const w=W(),h=H();if(w<700)cam.setViewOffset(w,h*1.7,0,0,w,h);else cam.setViewOffset(w,h*1.12,0,0,w,h)};offs();
+ loadCity().then(C=>{
+  sc.add(new T.Mesh(C.ground,new T.MeshStandardMaterial({color:0x403a58,roughness:1})));
+  sc.add(new T.Mesh(C.water,new T.MeshStandardMaterial({color:0x8a6fa8,roughness:.12,metalness:.6,emissive:0x3a2350,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4})));
+  const b=new T.Mesh(C.bld,mB);b.matrixAutoUpdate=false;sc.add(b);sc.add(new T.Mesh(C.mon,mB));
+  const outer=new T.Mesh(new T.PlaneGeometry(80000,80000),new T.MeshStandardMaterial({color:0x3a3352}));outer.rotation.x=-Math.PI/2;outer.position.y=-3;sc.add(outer);
+  landmarks(sc,T,true,false);
+  ok=true;place(0);ren.render(sc,cam);host.classList.add('on');
+  // snapshot for the map banner
+  try{const p0=cam.position.clone();cam.clearViewOffset();cam.position.set(-200,3300,2900);cam.lookAt(-1400,0,-1100);sky.position.copy(cam.position);ren.render(sc,cam);const url=ren.domElement.toDataURL('image/jpeg',.82);document.getElementById('mapBanner').style.backgroundImage=`url(${url})`;cam.position.copy(p0);offs();place(0)}catch(e){}
+ }).catch(e=>console.error(e));
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let vis=true;new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(host);
+ new ResizeObserver(()=>{ren.setSize(W(),H());cam.aspect=W()/H();offs();cam.updateProjectionMatrix();if(ok)ren.render(sc,cam)}).observe(host);
+ const t0=performance.now();
+ const loop=n=>{requestAnimationFrame(loop);if(!ok||!vis||document.hidden||reduce)return;place((n-t0)/1000);ren.render(sc,cam)};
+ requestAnimationFrame(loop);
+}
+
+/* ---------- 3D map ---------- */
+function initMap(){
+ const T=window.THREE;const host=document.getElementById('scene');const fail=document.getElementById('mapfail');const wrap=host.parentElement;
+ if(!T||!T.OrbitControls){fail.textContent='המפה התלת־ממדית לא נטענה בדפדפן הזה. כל המקומות מופיעים ברשימה שמתחת, עם קישורים לגוגל מפות.';return}
+ const W=()=>host.clientWidth,H=()=>host.clientHeight;
+ const fine=matchMedia('(pointer:fine)').matches&&Math.min(screen.width,screen.height)>700;
+ const ren=new T.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
+ ren.setPixelRatio(Math.min(fine?2:1.5,devicePixelRatio));ren.setSize(W(),H());ren.setClearColor(0x000000,0);
+ ren.shadowMap.enabled=fine;ren.shadowMap.type=T.PCFSoftShadowMap;
+ fail.remove();host.appendChild(ren.domElement);
+ const prog=document.createElement('div');prog.className='mload';prog.textContent='טוען את המבנים של פריז…';wrap.appendChild(prog);
+ const pf=m=>{prog.textContent=m};progFns.add(pf);
+ const sc=new T.Scene();const FOG_D=0xc9d8e6,FOG_N=0x0c1631;sc.fog=new T.Fog(FOG_D,7500,20000);
+ const cam=new T.PerspectiveCamera(42,W()/H(),5,40000);
+ const ctl=new T.OrbitControls(cam,ren.domElement);ctl.enableDamping=true;ctl.dampingFactor=0.08;ctl.screenSpacePanning=false;ctl.maxPolarAngle=1.42;ctl.minDistance=120;ctl.maxDistance=14000;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;ctl.autoRotate=!reduce;ctl.autoRotateSpeed=0.22;
+ const HOME={p:new T.Vector3(1300,3400,3000),t:new T.Vector3(-1500,0,-1300)};
+ cam.position.copy(HOME.p);ctl.target.copy(HOME.t);
+ const hemi=new T.HemisphereLight(0xe2ecff,0x8c8270,0.8);sc.add(hemi);
+ const sun=new T.DirectionalLight(0xfff0d8,1.35);sun.position.set(HOME.t.x-1400,1500,HOME.t.z+3900);sun.target.position.copy(HOME.t);sc.add(sun);sc.add(sun.target);
+ if(fine){sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);const s=sun.shadow.camera;s.left=-5600;s.right=5600;s.top=5600;s.bottom=-5600;s.near=100;s.far=14000;sun.shadow.bias=-0.0004;sun.shadow.normalBias=2}
+ const winU={value:0};
+ const matB=new T.MeshStandardMaterial({vertexColors:true,flatShading:true,roughness:0.9,metalness:0,side:T.DoubleSide});addWindows(matB,winU);
+ const matG=new T.MeshStandardMaterial({color:0x9d9a92,roughness:1});
+ const matW=new T.MeshStandardMaterial({color:0x3f6f99,roughness:0.22,metalness:0.2,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4});
+ const outer=new T.Mesh(new T.PlaneGeometry(80000,80000),new T.MeshStandardMaterial({color:0x96938b,roughness:1}));outer.rotation.x=-Math.PI/2;outer.position.y=-3;outer.receiveShadow=fine;sc.add(outer);
+ const labels=document.getElementById('labels');const pins=[],hits=[];
+ const BIG=new Set(['hotel','eiffel','louvre','nd','sacre','arc','orsay']);
+ let route=null,curDay=0,selId=null,night=false;
+ function overlays(){
+  const LINES=[
+   ['#5291ce',[[48.905,2.362],[48.8809,2.3553],[48.8619,2.3470],[48.8536,2.3440],[48.8462,2.3398]]],
+   ['#f5c400',[[48.8420,2.3650],[48.8500,2.3550],[48.8536,2.3440],[48.8601,2.3240],[48.8620,2.3140],[48.8622,2.3015],[48.8556,2.2894]]],
+   ['#ffdf4a',[[48.8738,2.2950],[48.8721,2.3007],[48.8690,2.3098],[48.8676,2.3141],[48.8656,2.3212],[48.8645,2.3297],[48.8625,2.3366],[48.8608,2.3410],[48.8580,2.3470],[48.8574,2.3519],[48.8552,2.3608],[48.8531,2.3691]]],
+   ['#c04191',[[48.8536,2.3440],[48.8550,2.3470],[48.8590,2.3470],[48.8625,2.3460],[48.8637,2.3489],[48.8663,2.3521],[48.8696,2.3543],[48.8725,2.3560],[48.8761,2.3582],[48.8797,2.3570],[48.8838,2.3497]]],
+   ['#2f9e6b',[[48.8585,2.3233],[48.8611,2.3207],[48.8656,2.3212],[48.8700,2.3245],[48.8754,2.3253],[48.8763,2.3330],[48.8760,2.3380],[48.8785,2.3375],[48.8822,2.3373],[48.8844,2.3384]]]
+  ];
+  LINES.forEach(([c,pts],li)=>{const v=pts.map(q=>{const [x,y]=pr(q[0],q[1]);return new T.Vector3(x,ground(x,y)+3+li,-y)});const m=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(v),v.length*14,7,6,false),new T.MeshBasicMaterial({color:c,transparent:true,opacity:.9,depthTest:false}));m.renderOrder=5;sc.add(m)});
+  PL.forEach(r=>{const p=P[r[0]];const [x,y]=pr(p.lat,p.lng);const y0=ground(x,y);const col=new T.Color(CAT[p.c].c);const grp=new T.Group();
+   if(p.c==='danger'){const rad=DR[p.id]||200;const ring=new T.Mesh(new T.RingGeometry(rad*0.9,rad,64),new T.MeshBasicMaterial({color:0xff2d2d,transparent:true,opacity:.85,side:T.DoubleSide,depthTest:false}));ring.rotation.x=-Math.PI/2;ring.position.y=y0+6;ring.renderOrder=8;grp.add(ring);
+    const fill=new T.Mesh(new T.CircleGeometry(rad*0.9,64),new T.MeshBasicMaterial({color:0xff2d2d,transparent:true,opacity:.2,depthTest:false,depthWrite:false}));fill.rotation.x=-Math.PI/2;fill.position.y=y0+5;fill.renderOrder=7;grp.add(fill);grp.userData.ring=ring}
+   const hgt=p.c==='hotel'?200:p.c==='danger'?90:p.c==='noga'?70:140;
+   const stem=new T.Mesh(new T.CylinderGeometry(2.4,2.4,hgt,6),new T.MeshBasicMaterial({color:col}));stem.position.y=y0+hgt/2;grp.add(stem);
+   const head=new T.Mesh(new T.SphereGeometry(p.c==='hotel'?22:p.c==='noga'?9:14,18,12),new T.MeshStandardMaterial({color:col,emissive:col.clone().multiplyScalar(0.5),roughness:.4}));head.position.y=y0+hgt;grp.add(head);
+   const hit=new T.Mesh(new T.SphereGeometry(48,8,6),new T.MeshBasicMaterial({visible:false}));hit.position.y=y0+hgt;hit.userData.id=p.id;grp.add(hit);hits.push(hit);
+   grp.position.set(x,0,-y);sc.add(grp);
+   const el=document.createElement('a');el.className='lb'+(BIG.has(p.id)?' big':'')+(p.c==='danger'?' danger':'');el.textContent=p.n;el.href=gm(p);el.target='_blank';el.rel='noopener';el.title='פתיחה בגוגל מפות';labels.appendChild(el);
+   pins.push({p,grp,el,head,top:new T.Vector3(x,y0+hgt+8,-y),big:BIG.has(p.id),x,y,g:y0});
+  });
+  const upd=()=>{const n=parisNow();pins.forEach(o=>{const st=stat(o.p.id,n.d,n.m);if(st)o.el.dataset.st=st.open?'op':'cl'})};upd();setInterval(upd,60000);
+  (()=>{
+  });
+ }
+ const panel=document.getElementById('panel'),pbody=document.getElementById('pbody');
+ const pinOf=id=>pins.find(o=>o.p.id===id);
+ function zoomTo(id){const o=pinOf(id);if(!o)return;fly(new T.Vector3(o.x+420,o.g+330,-o.y+520),new T.Vector3(o.x,o.g+20,-o.y))}
+ function select(id){selId=id;const p=P[id];const days=dayOf[id]?[...dayOf[id]].map(d=>'יום '+d).join(', '):(dangerDay[id]?'רלוונטי ב: '+[...dangerDay[id]].map(d=>'יום '+d).join(', '):'');
+  pbody.innerHTML=`<span style="color:${CAT[p.c].c};font-size:13px">● ${esc(CAT[p.c].n)}</span><h3>${esc(p.n)}</h3>${OH[id]?`<p>${nowPill(id)}</p>`:''}<p>${esc(p.t)}</p>${p.h?`<p><b>${esc(p.h)}</b></p>`:''}${days?`<p>${dayOf[id]?'במסלול: ':''}${days}</p>`:''}<p style="display:flex;flex-wrap:wrap;gap:8px"><a class="btn" style="min-height:44px;background:#ff4f87;color:#fff;border-color:#ff4f87;font-weight:700" href="${gm(p)}" target="_blank" rel="noopener">פתח בגוגל מפות ↗</a><button class="btn" type="button" id="pz" style="min-height:38px;background:#1f3fae;color:#fff;border-color:#1f3fae">התקרב</button>${p.c!=='danger'?`<a class="btn" style="min-height:38px;background:transparent;color:#cfe0ff;border-color:#2a3a72" href="${ge(p)}" target="_blank" rel="noopener">Google Earth ↗</a>`+vBtn(id,'lbtn'):''}</p>`;
+  panel.hidden=false;document.getElementById('pz').onclick=()=>zoomTo(id)}
+ document.getElementById('px').onclick=()=>{panel.hidden=true;selId=null};
+ function fly(tp,tt,ms=1100){const p0=cam.position.clone(),t0=ctl.target.clone(),st=performance.now();ctl.autoRotate=false;
+  if(reduce){cam.position.copy(tp);ctl.target.copy(tt);return}
+  const step=n=>{let k=Math.min(1,(n-st)/ms);k=k<.5?2*k*k:1-(-2*k+2)**2/2;cam.position.lerpVectors(p0,tp,k);ctl.target.lerpVectors(t0,tt,k);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+ const shown=o=>{const c=o.p.c;if(!vis[c])return false;if(!curDay)return true;if(o.p.id==='hotel')return true;if(c==='danger')return !!(dangerDay[o.p.id]&&dangerDay[o.p.id].has(curDay));return !!(dayOf[o.p.id]&&dayOf[o.p.id].has(curDay))};
+ function refresh(){pins.forEach(o=>{o.grp.visible=shown(o);const v=isV(o.p.id);o.head.material.color.set(v?0x9aa3b2:CAT[o.p.c].c);o.head.material.emissive.set(v?0x222222:new T.Color(CAT[o.p.c].c).multiplyScalar(0.5));o.el.classList.toggle('done',v)})}
+ window.mapRefresh=()=>{refresh();if(selId&&!panel.hidden)select(selId)};
+ window.mapFocus=id=>{if(!pinOf(id))return;select(id);zoomTo(id)};
+ const meG=new T.Group();const meDot=new T.Mesh(new T.SphereGeometry(16,20,14),new T.MeshBasicMaterial({color:0x2f7bff,depthTest:false}));meDot.renderOrder=13;
+ const meHalo=new T.Mesh(new T.RingGeometry(22,36,48),new T.MeshBasicMaterial({color:0x2f7bff,transparent:true,opacity:.55,side:T.DoubleSide,depthTest:false}));meHalo.rotation.x=-Math.PI/2;meHalo.renderOrder=12;
+ const meAcc=new T.Mesh(new T.CircleGeometry(1,48),new T.MeshBasicMaterial({color:0x2f7bff,transparent:true,opacity:.14,depthTest:false,depthWrite:false}));meAcc.rotation.x=-Math.PI/2;meAcc.renderOrder=11;
+ meG.add(meAcc,meHalo,meDot);meG.visible=false;sc.add(meG);
+ const meLb=document.createElement('div');meLb.className='lb big';meLb.style.background='#2f7bffdd';meLb.textContent='אתם כאן';meLb.style.display='none';labels.appendChild(meLb);
+ const meTop=new T.Vector3();
+ document.getElementById('meBtn').onclick=()=>{if(!ME.on){startGPS();return}const [x,y]=pr(ME.lat,ME.lng);const g=ground(x,y);fly(new T.Vector3(x+380,g+420,-y+520),new T.Vector3(x,g,-y))};
+ function setDay(d){curDay=d;dayf.value=String(d);renderList(d);if(route){sc.remove(route);route.geometry.dispose();route=null}refresh();
+  if(d&&pins.length){const ids=[];DAYS[d-1].stops.forEach(s=>{if(ids[ids.length-1]!==s[1])ids.push(s[1])});
+   const v=ids.map(id=>{const o=pinOf(id);return new T.Vector3(o.x,o.g+70,-o.y)});
+   if(v.length>1){route=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(v,false,'catmullrom',0.15),v.length*24,9,8,false),new T.MeshBasicMaterial({color:0xff4f87,transparent:true,opacity:.95,depthTest:false}));route.renderOrder=9;sc.add(route)}
+   const bb=new T.Box3().setFromPoints(v);const c=bb.getCenter(new T.Vector3());const s=Math.max(bb.max.x-bb.min.x,bb.max.z-bb.min.z,900);
+   fly(new T.Vector3(c.x+s*0.35,s*0.85+500,c.z+s*0.95+500),new T.Vector3(c.x,0,c.z))}
+  else fly(HOME.p,HOME.t)}
+ window.setDay=setDay;
+ dayf.onchange=()=>setDay(+dayf.value);
+ document.getElementById('reset').onclick=()=>setDay(0);
+ document.getElementById('tilt').onclick=()=>{const t=ctl.target.clone();const d=Math.max(1500,cam.position.distanceTo(t));fly(new T.Vector3(t.x,d,t.z+1),t)};
+ const nb=document.getElementById('night');
+ nb.onclick=()=>{night=!night;nb.textContent=night?'מצב יום':'מצב לילה';wrap.classList.toggle('night',night);winU.value=night?1:0;
+  sc.fog.color.set(night?FOG_N:FOG_D);hemi.intensity=night?0.28:0.8;hemi.color.set(night?0x7f95ff:0xe2ecff);sun.intensity=night?0.2:1.35;sun.color.set(night?0x9fb4ff:0xfff0d8);
+  matG.color.set(night?0x2a2f45:0x9d9a92);matW.color.set(night?0x1d3a66:0x3f6f99);matW.emissive.set(night?0x0a2a55:0x000000);outer.material.color.set(night?0x1d2238:0x96938b)};
+ legend.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const c=b.dataset.c;vis[c]=!vis[c];b.setAttribute('aria-pressed',vis[c]);refresh()};
+ const ray=new T.Raycaster(),mv=new T.Vector2();let down=null;
+ ren.domElement.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];ctl.autoRotate=false});
+ ren.domElement.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;const r=ren.domElement.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mv,cam);const hs=ray.intersectObjects(hits.filter(h=>h.parent.visible));if(hs.length)select(hs[0].object.userData.id)});
+ const ro=new ResizeObserver(()=>{ren.setSize(W(),H());cam.aspect=W()/H();cam.updateProjectionMatrix()});ro.observe(host);
+ const v3=new T.Vector3();const t0=performance.now();
+ function loop(n){requestAnimationFrame(loop);if(document.getElementById('map').hidden)return;ctl.update();const t=(n-t0)/1000;const w=W(),h=H();const dist=cam.position.distanceTo(ctl.target);
+  pins.forEach(o=>{if(o.grp.userData.ring&&!reduce){const s=1+0.06*Math.sin(t*2.2);o.grp.userData.ring.scale.set(s,s,1)}
+   if(!o.grp.visible){o.el.style.display='none';return}
+   const show=o.p.id===selId||(o.p.c==='noga'?dist<1400:(curDay?true:(o.big||dist<3200)));
+   if(!show){o.el.style.display='none';return}
+   v3.copy(o.top).project(cam);if(v3.z>1||Math.abs(v3.x)>1.1||Math.abs(v3.y)>1.1){o.el.style.display='none';return}
+   o.el.style.display='block';o.el.style.left=((v3.x+1)/2*w)+'px';o.el.style.top=((1-v3.y)/2*h)+'px';o.el.style.transform='translate(-50%,-130%)'});
+  if(ME.on){const [x,y]=pr(ME.lat,ME.lng);const g=ground(x,y);meG.visible=true;meG.position.set(x,g,-y);meDot.position.y=28;meHalo.position.y=5;meAcc.position.y=4;const a=Math.max(25,Math.min(ME.acc||40,600));meAcc.scale.set(a,a,1);const s2=1+0.3*Math.sin(t*3);meHalo.scale.set(s2,s2,1);
+   meTop.set(x,g+60,-y).project(cam);if(meTop.z<1){meLb.style.display='block';meLb.style.left=((meTop.x+1)/2*w)+'px';meLb.style.top=((1-meTop.y)/2*h)+'px';meLb.style.transform='translate(-50%,-130%)'}else meLb.style.display='none'}
+  else{meG.visible=false;meLb.style.display='none'}
+  ren.render(sc,cam)}
+ loadCity().then(C=>{
+  const g=new T.Mesh(C.ground,matG);g.receiveShadow=fine;sc.add(g);
+  const w=new T.Mesh(C.water,matW);w.receiveShadow=fine;sc.add(w);
+  const lm=new T.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.55});C.arr.forEach(a=>sc.add(new T.LineLoop(a,lm)));
+  [C.bld,C.mon].forEach(geo=>{const m=new T.Mesh(geo,matB);m.castShadow=fine;m.receiveShadow=fine;m.matrixAutoUpdate=false;sc.add(m)});
+ }).catch(e=>{console.error(e);const note=document.createElement('div');note.className='mload';note.style.top='auto';note.style.bottom='70px';note.textContent='לא הצלחתי לטעון את המבנים, אז המפה מציגה רק את הנקודות.';wrap.appendChild(note);setTimeout(()=>note.remove(),6000)})
+ .finally(()=>{progFns.delete(pf);landmarks(sc,T,false,fine);overlays();refresh();prog.remove();requestAnimationFrame(loop)});
+}
+/* ---------- live: GPS, schedule, local weather ---------- */
+function startGPS(){
+ if(!navigator.geolocation){ME.err='המכשיר הזה לא תומך במיקום.';renderLive();return}
+ ME.err='מבקש מיקום…';renderLive();
+ try{navigator.geolocation.watchPosition(p=>{const first=!ME.on;ME.on=true;ME.err='';ME.lat=p.coords.latitude;ME.lng=p.coords.longitude;ME.acc=p.coords.accuracy||50;
+   try{localStorage.setItem('ff_gps','1')}catch(e){}
+   renderLive();localWx();checkAlerts();if(first&&window.mapRefresh)window.mapRefresh()},
+  e=>{ME.on=false;ME.err=e.code===1?'אין הרשאת מיקום. באייפון: הגדרות ← Safari ← מיקום ← ״לשאול״, ואז שוב ״הפעלת מיקום״. בתוך Claude המיקום חסום, והוא עובד בגרסת GitHub.':'לא הצלחתי לקבל מיקום. נסו שוב בחוץ, עם קליטה טובה.';renderLive()},
+  {enableHighAccuracy:true,maximumAge:15000,timeout:25000})}
+ catch(e){ME.err='המיקום חסום כאן (בתוך Claude). הוא עובד בגרסת GitHub ובאפליקציה באייפון.';renderLive()}}
+let wxAt=null;
+async function localWx(){if(!ME.on)return;if(wxAt&&Date.now()-wxAt.t<15*60000&&hav(wxAt.lat,wxAt.lng,ME.lat,ME.lng)<2000)return;
+ wxAt={t:Date.now(),lat:ME.lat,lng:ME.lng};
+ try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${ME.lat.toFixed(3)}&longitude=${ME.lng.toFixed(3)}&current=temperature_2m,weather_code,wind_gusts_10m&timezone=auto`);if(!r.ok)return;const j=await r.json();
+  if(j.current){ME.wx={t:Math.round(j.current.temperature_2m),c:WCODE(j.current.weather_code),g:Math.round(j.current.wind_gusts_10m||0)};renderLive()}}catch(e){}}
+
+function renderLive(){const el=document.getElementById('liveBody');if(!el)return;const n=parisNow();const day=DAYS.find(x=>x.iso===n.iso);const tm=t=>{const [a,b]=t.split(':');return +a*60+ +b};let h='',mini='';
+ const fw=WX.days[n.iso];const wx=ME.wx?`${ME.wx.t}° ${ME.wx.c} אצלכם עכשיו`:(fw?`${fw.lo}°–${fw.hi}° בפריז היום`:'');
+ h+=`<div class="lrow"><b>${n.t}</b> שעון פריז${wx?' · '+esc(wx):''}${ME.on?` · <span class="gok">● GPS ±${Math.round(ME.acc)} מ׳</span>`:''}</div>`;
+ if(!ME.on)h+=`<div class="lrow lact"><button class="lbtn pri" id="gpsBtn" type="button">הפעלת מיקום</button><span class="lmut" style="align-self:center">${esc(ME.err||'כדי לראות את עצמכם במפה, לנווט לתחנה הבאה ולקבל המלצות סביבכם.')}</span></div>`;
+ if(ME.on){const dz=PL.filter(r=>r[5]==='danger').map(r=>P[r[0]]).find(p=>hav(ME.lat,ME.lng,p.lat,p.lng)<(DR[p.id]||200));
+  if(dz){h+=`<div class="lrow ldz">⚠ אתם באזור מסוכן: <b>${esc(dz.n)}</b>. ${esc(dz.t)}</div>`;mini='⚠ אזור מסוכן'}}
+ if(day){const di=DAYS.indexOf(day);const nx=day.stops.find(s=>!isV(s[1])&&s[1]!=='hotel'&&tm(s[0])>=n.m-45)||day.stops.find(s=>!isV(s[1])&&s[1]!=='hotel');
+  if(nx){const p=P[nx[1]];let dist='';if(ME.on){const d=hav(ME.lat,ME.lng,p.lat,p.lng);dist=` · ${fmtD(d)} ${DIRS[Math.round(brg(ME.lat,ME.lng,p.lat,p.lng)/45)%8]} · ${walkT(d)}`}
+   const late=n.m-tm(nx[0]);const sched=late>20?`<span class="late">באיחור של ${late} דק׳ ללו״ז</span>`:late<-20?`<span class="gok">עוד ${-late} דק׳ לתחנה</span>`:`<span class="gok">בזמן</span>`;
+   h+=`<div class="lrow"><span class="lmut">יום ${di+1} · התחנה הבאה (${nx[0]}):</span> <b>${esc(p.n)}</b>${dist} ${sched} ${nowPill(p.id)}</div><div class="lrow lact"><a class="lbtn pri" href="${navUrl(p)}" target="_blank" rel="noopener">נווט עכשיו ↗</a>${vBtn(p.id,'lbtn')}<button class="lbtn" type="button" data-go="${p.id}">הצג במפה</button></div>`;
+   if(!mini)mini='הבא: '+p.n+(ME.on?' · '+fmtD(hav(ME.lat,ME.lng,p.lat,p.lng)):'')}
+  else{h+=`<div class="lrow">סימנתם ✓ את כל התחנות של היום. כל הכבוד!</div>`;if(!mini)mini='היום הושלם ✓'}}
+ else{const dd=Math.round((new Date(2026,11,12)-new Date(n.iso+'T00:00:00'))/864e5);if(dd>0){h+=`<div class="lrow lmut">הטיול מתחיל בעוד ${dd} ימים. מהנחיתה תופיע כאן התחנה הבאה, עם מרחק וזמן הליכה.</div>`;if(!mini)mini='עוד '+dd+' ימים לטיסה'}}
+ if(ME.on){const cands=PL.map(r=>P[r[0]]).filter(p=>p.c!=='danger'&&p.id!=='hotel'&&!isV(p.id)).map(p=>({p,d:hav(ME.lat,ME.lng,p.lat,p.lng)})).sort((a,b)=>a.d-b.d);
+  const near=cands.find(c=>c.d<Math.max(60,Math.min(150,(ME.acc||50)+40)));
+  if(near)h+=`<div class="lrow lnear">אתם ליד <b>${esc(near.p.n)}</b> ${nowPill(near.p.id)} ${vBtn(near.p.id,'lbtn sm')}</div>`;
+  const sug=cands.filter(c=>c.d<900&&(!near||c.p!==near.p)&&(()=>{const st=stat(c.p.id,n.d,n.m);return st?st.open:['view','photo','xmas','noga'].includes(c.p.c)})()).slice(0,6);
+  if(sug.length)h+=`<details class="lsug"><summary>מה פתוח לידכם עכשיו (${sug.length})</summary>${sug.map(c=>`<div class="lsi"><span class="dot" style="background:${CAT[c.p.c].c}"></span> <b>${esc(c.p.n)}</b> · ${fmtD(c.d)} ${nowPill(c.p.id)} <a href="${navUrl(c.p)}" target="_blank" rel="noopener">נווט ↗</a> ${vBtn(c.p.id,'lbtn sm')}</div>`).join('')}</details>`}
+ h+=`<div class="lrow lact"><button class="lbtn${ALR.on?' pri':''}" id="alrBtn" type="button">${ALR.on?'🔔 התראות קרבה: פעיל':'🔕 הפעלת התראות קרבה'}</button>${'wakeLock' in navigator?`<button class="lbtn${ALR.wake?' pri':''}" id="wakeBtn" type="button">${ALR.wake?'📱 מסך נשאר דלוק':'📱 להשאיר מסך דלוק'}</button>`:''}<span class="lmut" style="align-self:center">${ALR.on?'ההתראות עובדות כשהאפליקציה פתוחה. כשהטלפון נעול, iOS עוצר את המיקום.':'אזור מסוכן ⚠ · תחנה מהלו״ז 📍 · מקום פתוח לידכם 💡'}</span></div>`;
+ el.innerHTML=h;document.getElementById('liveMini').textContent=mini;const gb=document.getElementById('gpsBtn');if(gb)gb.onclick=startGPS;const ab=document.getElementById('alrBtn');if(ab)ab.onclick=toggleAlerts;const wb=document.getElementById('wakeBtn');if(wb)wb.onclick=toggleWake}
+{const lv=document.getElementById('live');let mn=false;try{mn=localStorage.getItem('ff_livemin')==='1'}catch(e){}lv.classList.toggle('min',mn);
+ document.getElementById('liveHd').onclick=()=>{const m=!lv.classList.contains('min');lv.classList.toggle('min',m);try{localStorage.setItem('ff_livemin',m?'1':'0')}catch(e){}};
+ renderLive();setInterval(renderLive,30000);
+ let auto=false;try{auto=localStorage.getItem('ff_gps')==='1'}catch(e){}if(auto)startGPS();}
+if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude|anthropic/.test(location.hostname)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+
+/* ---------- views ---------- */
+let mapReady=false;
+function route(){const h=location.hash.slice(1);
+ const it=document.getElementById('itinerary'),mp=document.getElementById('map');
+ if(h==='itinerary'||h==='map'){it.hidden=h!=='itinerary';mp.hidden=h!=='map';document.querySelectorAll('section:not(.view),header').forEach(s=>s.hidden=true);(h==='map'?mp:it).scrollIntoView({block:'start'});if(h==='map'&&!mapReady){mapReady=true;requestAnimationFrame(initMap)}}
+ else{it.hidden=true;mp.hidden=true;document.querySelectorAll('section:not(.view),header').forEach(s=>s.hidden=false);if(!heroReady){heroReady=true;requestAnimationFrame(initHero)}if(h){const t=document.getElementById(h);if(t)t.scrollIntoView({block:'start'})}else scrollTo(0,0)}
+}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
