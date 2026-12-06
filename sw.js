@@ -1,5 +1,5 @@
 // offline cache for "פון ופון מטיילים בפריז"
-const C='ff-v9';
+const C='ff-v10';
 const CORE=['./','index.html','paris3d.txt','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','head-him.png','head-her.png','sticker-her.png',
  'https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js','https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(CORE.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()))});
